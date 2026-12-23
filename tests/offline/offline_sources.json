@@ -1,0 +1,149 @@
+{
+  "index_version": "offline-synthetic-1.0.0",
+  "namespace": "synthetic_test",
+  "domain_policies": {
+    "aurelia_trust": {
+      "approved_hosts": [
+        "aurelia-login.localhost",
+        "auth.aurelia-trust.test"
+      ],
+      "allowed_subdomain_roots": [
+        "aurelia-trust.test"
+      ],
+      "official_evidence": "Synthetic test-namespace policy (not a real bank).",
+      "verified_at": "2026-12-23"
+    },
+    "creston_savings": {
+      "approved_hosts": [
+        "creston-online.localhost",
+        "portal.creston-savings.test"
+      ],
+      "allowed_subdomain_roots": [
+        "creston-savings.test"
+      ],
+      "official_evidence": "Synthetic test-namespace policy (not a real bank).",
+      "verified_at": "2026-12-23"
+    },
+    "veridian_commerce": {
+      "approved_hosts": [
+        "veridian-net.localhost",
+        "login.veridian-commerce.test"
+      ],
+      "allowed_subdomain_roots": [
+        "veridian-commerce.test"
+      ],
+      "official_evidence": "Synthetic test-namespace policy (not a real bank).",
+      "verified_at": "2026-12-23"
+    }
+  },
+  "references": [
+    {
+      "reference_id": "aurelia_trust_desktop_ref",
+      "brand_id": "aurelia_trust",
+      "display_name": "Aurelia Trust Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "1280x720",
+      "theme": "light",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/aurelia_trust_desktop.png"
+    },
+    {
+      "reference_id": "aurelia_trust_mobile_ref",
+      "brand_id": "aurelia_trust",
+      "display_name": "Aurelia Trust Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "412x820",
+      "theme": "light",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/aurelia_trust_mobile.png"
+    },
+    {
+      "reference_id": "aurelia_trust_dark_ref",
+      "brand_id": "aurelia_trust",
+      "display_name": "Aurelia Trust Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "1280x720",
+      "theme": "dark",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/aurelia_trust_dark.png"
+    },
+    {
+      "reference_id": "creston_savings_desktop_ref",
+      "brand_id": "creston_savings",
+      "display_name": "Creston Savings Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "1280x720",
+      "theme": "light",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/creston_savings_desktop.png"
+    },
+    {
+      "reference_id": "creston_savings_mobile_ref",
+      "brand_id": "creston_savings",
+      "display_name": "Creston Savings Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "412x820",
+      "theme": "light",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/creston_savings_mobile.png"
+    },
+    {
+      "reference_id": "creston_savings_dark_ref",
+      "brand_id": "creston_savings",
+      "display_name": "Creston Savings Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "1280x720",
+      "theme": "dark",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/creston_savings_dark.png"
+    },
+    {
+      "reference_id": "veridian_commerce_desktop_ref",
+      "brand_id": "veridian_commerce",
+      "display_name": "Veridian Commerce Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "1280x720",
+      "theme": "light",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/veridian_commerce_desktop.png"
+    },
+    {
+      "reference_id": "veridian_commerce_mobile_ref",
+      "brand_id": "veridian_commerce",
+      "display_name": "Veridian Commerce Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "412x820",
+      "theme": "light",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/veridian_commerce_mobile.png"
+    },
+    {
+      "reference_id": "veridian_commerce_dark_ref",
+      "brand_id": "veridian_commerce",
+      "display_name": "Veridian Commerce Bank (Synthetic Test)",
+      "namespace": "synthetic_test",
+      "viewport": "1280x720",
+      "theme": "dark",
+      "language": "en",
+      "source_provenance": "synthetic_test_generator_v1",
+      "verified_at": "2026-12-23",
+      "image_path": "refs/veridian_commerce_dark.png"
+    }
+  ]
+}

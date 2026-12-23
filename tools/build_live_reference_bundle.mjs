@@ -1,0 +1,244 @@
+import { spawn } from "node:child_process";
+import esbuild from "esbuild";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { startDemoServer } from "./demo_server.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+
+// Bundle helper functions from engine so we compute exact hashes, checksums, and DOM descriptors.
+const builtEngine = await esbuild.build({
+  stdin: {
+    contents: `
+      export { extractDomFeatureDescriptor, DEFAULT_BRAND_VOCABULARY } from "./extension/src/engine/dom_extractor";
+      export { computeSyntheticLayoutPHash } from "./extension/src/engine/layout_hash";
+      export { computeBundleChecksum } from "./extension/src/engine/reference_cache";
+      export { PROTOCOL_SCHEMA_VERSION, FEATURE_SCHEMA_VERSION } from "./extension/src/engine/schemas";
+    `,
+    resolveDir: rootDir,
+    loader: "ts",
+  },
+  bundle: true,
+  format: "esm",
+  write: false,
+  platform: "neutral",
+});
+const tempModPath = path.join(os.tmpdir(), `bankshield_ref_helper_${Date.now()}.mjs`);
+fs.writeFileSync(tempModPath, builtEngine.outputFiles[0].text, "utf-8");
+const engineMod = await import(`file://${tempModPath.replace(/\\/g, "/")}`);
+
+// Bundle browser-side DOM extractor snippet for CDP evaluation.
+const extractorBundle = await esbuild.build({
+  stdin: {
+    contents: `
+      import { extractDomFeatureDescriptor, DEFAULT_BRAND_VOCABULARY } from "./extension/src/engine/dom_extractor";
+      window.__bankshieldExtract = (reqId, docTok) => extractDomFeatureDescriptor({
+        doc: document,
+        win: window,
+        requestId: reqId,
+        documentToken: docTok,
+        freshness: "INITIAL",
+        brandVocabulary: DEFAULT_BRAND_VOCABULARY,
+      });
+    `,
+    resolveDir: rootDir,
+    loader: "ts",
+  },
+  bundle: true,
+  format: "iife",
+  write: false,
+  platform: "browser",
+});
+const extractorScript = extractorBundle.outputFiles[0].text;
+
+const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const { server, port } = await startDemoServer(0);
+const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "bs_ref_chrome_"));
+
+function findFreeDebugPort() {
+  return 19222 + Math.floor(Math.random() * 1000);
+}
+
+const debugPort = findFreeDebugPort();
+const chrome = spawn(
+  CHROME_PATH,
+  [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    `--remote-debugging-port=${debugPort}`,
+    `--user-data-dir=${userDataDir}`,
+    "about:blank",
+  ],
+  { stdio: "ignore" }
+);
+
+async function waitForCdp(timeoutMs = 10000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const resp = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
+      if (resp.ok) {
+        const targets = await resp.json();
+        const pageTarget = targets.find((t) => t.type === "page" && t.webSocketDebuggerUrl);
+        if (pageTarget) return pageTarget.webSocketDebuggerUrl;
+      }
+    } catch {
+      // Wait for Chrome startup.
+    }
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  throw new Error("Timed out waiting for Chrome CDP endpoint");
+}
+
+class CdpClient {
+  constructor(wsUrl) {
+    this.ws = new WebSocket(wsUrl);
+    this.nextId = 1;
+    this.pending = new Map();
+    this.events = [];
+  }
+  async connect() {
+    await new Promise((resolve, reject) => {
+      this.ws.addEventListener("open", resolve, { once: true });
+      this.ws.addEventListener("error", reject, { once: true });
+    });
+    this.ws.addEventListener("message", (ev) => {
+      const data = JSON.parse(String(ev.data));
+      if (data.id && this.pending.has(data.id)) {
+        const { resolve, reject } = this.pending.get(data.id);
+        this.pending.delete(data.id);
+        if (data.error) reject(new Error(JSON.stringify(data.error)));
+        else resolve(data.result);
+      } else if (data.method) {
+        this.events.push(data);
+      }
+    });
+  }
+  send(method, params = {}) {
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  close() {
+    this.ws.close();
+  }
+}
+
+const REFERENCE_SPECS = [
+  { reference_id: "aurelia_trust_desktop_ref", brand_id: "aurelia_trust", display_name: "Aurelia Trust Bank (Synthetic Test)", alias_token_ids: ["aurelia_trust"], host: "aurelia-login.localhost", route: "/aurelia/desktop", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop" },
+  { reference_id: "aurelia_trust_mobile_ref", brand_id: "aurelia_trust", display_name: "Aurelia Trust Bank (Synthetic Test)", alias_token_ids: ["aurelia_trust"], host: "aurelia-login.localhost", route: "/aurelia/mobile", width: 412, height: 820, theme: "light", viewport_bucket: "mobile" },
+  { reference_id: "aurelia_trust_dark_ref", brand_id: "aurelia_trust", display_name: "Aurelia Trust Bank (Synthetic Test)", alias_token_ids: ["aurelia_trust"], host: "aurelia-login.localhost", route: "/aurelia/dark", width: 1280, height: 720, theme: "dark", viewport_bucket: "desktop" },
+
+  { reference_id: "creston_savings_desktop_ref", brand_id: "creston_savings", display_name: "Creston Savings Bank (Synthetic Test)", alias_token_ids: ["creston_savings"], host: "creston-online.localhost", route: "/creston/desktop", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop" },
+  { reference_id: "creston_savings_mobile_ref", brand_id: "creston_savings", display_name: "Creston Savings Bank (Synthetic Test)", alias_token_ids: ["creston_savings"], host: "creston-online.localhost", route: "/creston/mobile", width: 412, height: 820, theme: "light", viewport_bucket: "mobile" },
+  { reference_id: "creston_savings_dark_ref", brand_id: "creston_savings", display_name: "Creston Savings Bank (Synthetic Test)", alias_token_ids: ["creston_savings"], host: "creston-online.localhost", route: "/creston/dark", width: 1280, height: 720, theme: "dark", viewport_bucket: "desktop" },
+
+  { reference_id: "veridian_commerce_desktop_ref", brand_id: "veridian_commerce", display_name: "Veridian Commerce Bank (Synthetic Test)", alias_token_ids: ["veridian_commerce"], host: "veridian-net.localhost", route: "/veridian/desktop", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop" },
+  { reference_id: "veridian_commerce_mobile_ref", brand_id: "veridian_commerce", display_name: "Veridian Commerce Bank (Synthetic Test)", alias_token_ids: ["veridian_commerce"], host: "veridian-net.localhost", route: "/veridian/mobile", width: 412, height: 820, theme: "light", viewport_bucket: "mobile" },
+  { reference_id: "veridian_commerce_dark_ref", brand_id: "veridian_commerce", display_name: "Veridian Commerce Bank (Synthetic Test)", alias_token_ids: ["veridian_commerce"], host: "veridian-net.localhost", route: "/veridian/dark", width: 1280, height: 720, theme: "dark", viewport_bucket: "desktop" },
+];
+
+try {
+  const wsUrl = await waitForCdp();
+  const cdp = new CdpClient(wsUrl);
+  await cdp.connect();
+  await cdp.send("Page.enable");
+  await cdp.send("Runtime.enable");
+
+  const records = [];
+  for (const spec of REFERENCE_SPECS) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width: spec.width,
+      height: spec.height,
+      deviceScaleFactor: 1,
+      mobile: spec.viewport_bucket === "mobile",
+    });
+
+    const url = `http://${spec.host}:${port}${spec.route}`;
+    await cdp.send("Page.navigate", { url });
+    await new Promise((r) => setTimeout(r, 250));
+    await cdp.send("Runtime.evaluate", { expression: extractorScript });
+    const evalRes = await cdp.send("Runtime.evaluate", {
+      expression: `JSON.stringify(window.__bankshieldExtract("${spec.reference_id}", "ref_doc"))`,
+      returnByValue: true,
+    });
+    const descriptor = JSON.parse(evalRes.result.value);
+    const layoutHash = engineMod.computeSyntheticLayoutPHash(descriptor);
+
+    records.push({
+      reference_id: spec.reference_id,
+      brand_id: spec.brand_id,
+      display_name: spec.display_name,
+      alias_token_ids: spec.alias_token_ids,
+      namespace: "synthetic_test",
+      viewport_bucket: spec.viewport_bucket,
+      theme: spec.theme,
+      language: "en",
+      source_provenance: `chrome_dom_extract:${spec.route}`,
+      verified_at: "2026-12-23",
+      layout_hash: layoutHash,
+      live_descriptor: descriptor,
+    });
+  }
+
+  const bundleChecksum = engineMod.computeBundleChecksum(records);
+  const manifest = {
+    schema_version: engineMod.PROTOCOL_SCHEMA_VERSION,
+    feature_schema_version: engineMod.FEATURE_SCHEMA_VERSION,
+    index_version: "live-synthetic-1.0.0",
+    generated_at: new Date().toISOString(),
+    namespace: "synthetic_test",
+    bundle_checksum: bundleChecksum,
+    brand_vocabulary: engineMod.DEFAULT_BRAND_VOCABULARY,
+    domain_policies: {
+      aurelia_trust: {
+        approved_hosts: ["aurelia-login.localhost", "auth.aurelia-trust.test"],
+        allowed_subdomain_roots: ["aurelia-trust.test"],
+        official_evidence: "Synthetic test-namespace policy (not a real bank).",
+        verified_at: "2026-12-23",
+      },
+      creston_savings: {
+        approved_hosts: ["creston-online.localhost", "portal.creston-savings.test"],
+        allowed_subdomain_roots: ["creston-savings.test"],
+        official_evidence: "Synthetic test-namespace policy (not a real bank).",
+        verified_at: "2026-12-23",
+      },
+      veridian_commerce: {
+        approved_hosts: ["veridian-net.localhost", "login.veridian-commerce.test"],
+        allowed_subdomain_roots: ["veridian-commerce.test"],
+        official_evidence: "Synthetic test-namespace policy (not a real bank).",
+        verified_at: "2026-12-23",
+      },
+    },
+    descriptor_count: records.length,
+  };
+
+  const refDir = path.join(rootDir, "extension", "reference_data");
+  fs.mkdirSync(refDir, { recursive: true });
+  fs.writeFileSync(path.join(refDir, "reference_manifest.json"), JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(path.join(refDir, "live_descriptors.json"), JSON.stringify(records, null, 2));
+
+  console.log(
+    JSON.stringify({
+      ok: true,
+      index_version: manifest.index_version,
+      descriptor_count: records.length,
+      bundle_checksum: bundleChecksum,
+    })
+  );
+  cdp.close();
+} finally {
+  chrome.kill();
+  server.close();
+  fs.rmSync(tempModPath, { force: true });
+  setTimeout(() => {
+    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
+  }, 500);
+}

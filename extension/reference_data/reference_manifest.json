@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "feature_schema_version": "1.0.0",
+  "index_version": "live-synthetic-1.0.0",
+  "generated_at": "2026-12-23T07:54:08.216Z",
+  "namespace": "synthetic_test",
+  "bundle_checksum": "68bd6408696c1aede8d8b3ae3482e468bafac3db1dc061196043844e3b5060f5",
+  "brand_vocabulary": {
+    "aurelia_trust": [
+      "aurelia trust",
+      "aurelia bank",
+      "aurelia online",
+      "aurelia"
+    ],
+    "creston_savings": [
+      "creston savings",
+      "creston bank",
+      "creston netbanking",
+      "creston"
+    ],
+    "veridian_commerce": [
+      "veridian commerce",
+      "veridian bank",
+      "veridian portal",
+      "veridian"
+    ]
+  },
+  "domain_policies": {
+    "aurelia_trust": {
+      "approved_hosts": [
+        "aurelia-login.localhost",
+        "auth.aurelia-trust.test"
+      ],
+      "allowed_subdomain_roots": [
+        "aurelia-trust.test"
+      ],
+      "official_evidence": "Synthetic test-namespace policy (not a real bank).",
+      "verified_at": "2026-12-23"
+    },
+    "creston_savings": {
+      "approved_hosts": [
+        "creston-online.localhost",
+        "portal.creston-savings.test"
+      ],
+      "allowed_subdomain_roots": [
+        "creston-savings.test"
+      ],
+      "official_evidence": "Synthetic test-namespace policy (not a real bank).",
+      "verified_at": "2026-12-23"
+    },
+    "veridian_commerce": {
+      "approved_hosts": [
+        "veridian-net.localhost",
+        "login.veridian-commerce.test"
+      ],
+      "allowed_subdomain_roots": [
+        "veridian-commerce.test"
+      ],
+      "official_evidence": "Synthetic test-namespace policy (not a real bank).",
+      "verified_at": "2026-12-23"
+    }
+  },
+  "descriptor_count": 9
+}

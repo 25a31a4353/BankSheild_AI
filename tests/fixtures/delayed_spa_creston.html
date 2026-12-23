@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creston Savings — Online Banking Portal</title>
+</head>
+<body style="margin:0;padding:0;background:rgb(236, 253, 245);color:#0f172a;font-family:Georgia, Times New Roman, serif;">
+  <header style="background:rgb(15, 118, 110);color:#ffffff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg class="brand-logo" aria-label="Creston Savings Logo" width="40" height="40" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="8" fill="rgb(20, 184, 166)" />
+        <circle cx="20" cy="20" r="10" fill="#ffffff" />
+      </svg>
+      <div>
+        <h1 style="margin:0;font-size:22px;font-weight:700;">Creston Savings Bank (Synthetic Test)</h1>
+        <p style="margin:2px 0 0 0;font-size:12px;opacity:0.9;">Digital Savings & Secure Member Access</p>
+      </div>
+    </div>
+    <span style="font-size:12px;background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:4px;">Inert Controlled Mock Impersonation Test Fixture</span>
+  </header>
+  <main style="max-width:880px;margin:36px auto;padding:0 16px;display:flex;flex-direction:row;gap:24px;align-items:stretch;">
+    <section style="flex:1;background:rgb(255, 255, 255);padding:24px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.08);">
+      <div id="dynamic-slot"><p style="color:#64748b;">Loading portal module...</p></div>
+    </section>
+    <aside style="flex:0.85;background:rgb(255, 255, 255);padding:24px;border-radius:10px;border-top:4px solid rgb(15, 118, 110);box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+      <h3 style="margin-top:0;font-size:16px;color:#0f172a;">Security Information</h3>
+      <p style="font-size:13px;line-height:1.5;color:#475569;">Synthetic test fixture only. No real banking service, no credential storage, and no network submission.</p>
+      <ul style="font-size:13px;line-height:1.6;color:#475569;padding-left:18px;">
+        <li>Verify browser address before entering sensitive data.</li>
+        <li>Form submission is intentionally disabled.</li>
+      </ul>
+    </aside>
+  </main>
+  
+        <script>
+          setTimeout(function() {
+            var slot = document.getElementById('dynamic-slot');
+            if (slot) {
+              slot.innerHTML = "\n      <form id=\"login-form\" action=\"#\" method=\"post\" onsubmit=\"return false;\" style=\"display:flex;flex-direction:column;gap:12px;\">\n        <h2 style=\"margin:0 0 4px 0;font-size:20px;color:#0f172a;\">Sign In to Creston Savings</h2>\n        <label style=\"font-size:13px;color:#475569;\">Customer ID / Username\n          <input type=\"text\" name=\"customer_ref\" autocomplete=\"off\" placeholder=\"Enter Customer ID\" style=\"width:100%;padding:10px;margin-top:4px;border:1px solid #94a3b8;border-radius:6px;box-sizing:border-box;\" />\n        </label>\n        <label style=\"font-size:13px;color:#475569;\">Password\n          <input type=\"password\" name=\"secret_pin\" autocomplete=\"off\" placeholder=\"Enter Password\" style=\"width:100%;padding:10px;margin-top:4px;border:1px solid #94a3b8;border-radius:6px;box-sizing:border-box;\" />\n        </label>\n        <label style=\"font-size:13px;color:#475569;\">One-Time Verification Code (Demo Inert Field)\n          <input type=\"text\" inputmode=\"numeric\" maxlength=\"6\" autocomplete=\"one-time-code\" placeholder=\"6-digit code\" style=\"width:100%;padding:10px;margin-top:4px;border:1px solid #94a3b8;border-radius:6px;box-sizing:border-box;\" />\n        </label>\n        <button type=\"submit\" style=\"background:rgb(20, 184, 166);color:#ffffff;font-weight:700;border:none;border-radius:6px;padding:12px;font-size:15px;cursor:pointer;\">Sign In</button>\n      </form>\n    ";
+            }
+          }, 250);
+        </script>
+        
+</body>
+</html>

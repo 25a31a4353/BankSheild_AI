@@ -1,0 +1,134 @@
+{
+  "namespace": "synthetic_test",
+  "note": "Reference, calibration, and held-out sets are strictly disjoint in resolution, compression, and filter perturbation.",
+  "calibration": [
+    {
+      "test_id": "CAL_aurelia_trust_MOCK",
+      "image_path": "calib/aurelia_trust_calib_mock.jpg",
+      "url": "https://portal-x91.example/signin",
+      "credential_context": "PRESENT",
+      "expected_brand": "aurelia_trust",
+      "expected_verdict": "HIGH_RISK",
+      "provenance": "synthetic_calibration_jpeg75"
+    },
+    {
+      "test_id": "CAL_creston_savings_MOCK",
+      "image_path": "calib/creston_savings_calib_mock.jpg",
+      "url": "https://portal-x91.example/signin",
+      "credential_context": "PRESENT",
+      "expected_brand": "creston_savings",
+      "expected_verdict": "HIGH_RISK",
+      "provenance": "synthetic_calibration_jpeg75"
+    },
+    {
+      "test_id": "CAL_veridian_commerce_MOCK",
+      "image_path": "calib/veridian_commerce_calib_mock.jpg",
+      "url": "https://portal-x91.example/signin",
+      "credential_context": "PRESENT",
+      "expected_brand": "veridian_commerce",
+      "expected_verdict": "HIGH_RISK",
+      "provenance": "synthetic_calibration_jpeg75"
+    }
+  ],
+  "heldout": [
+    {
+      "test_id": "H_aurelia_trust_GENUINE",
+      "image_path": "heldout/aurelia_trust_heldout_genuine.jpg",
+      "url": "https://aurelia-login.localhost/login",
+      "credential_context": "PRESENT",
+      "expected_brand": "aurelia_trust",
+      "expected_verdict": "LOW_RISK",
+      "provenance": "synthetic_heldout_resized_blur_jpeg80"
+    },
+    {
+      "test_id": "H_aurelia_trust_MOCK_NO_BANK_URL",
+      "image_path": "heldout/aurelia_trust_heldout_mock.jpg",
+      "url": "https://secure-auth-node42.example/session",
+      "credential_context": "PRESENT",
+      "expected_brand": "aurelia_trust",
+      "expected_verdict": "HIGH_RISK",
+      "provenance": "synthetic_heldout_mock_no_bank_url"
+    },
+    {
+      "test_id": "H_aurelia_trust_NO_URL",
+      "image_path": "heldout/aurelia_trust_heldout_mock.jpg",
+      "url": null,
+      "credential_context": "UNKNOWN",
+      "expected_brand": "aurelia_trust",
+      "expected_verdict": "UNVERIFIED",
+      "provenance": "synthetic_heldout_no_url"
+    },
+    {
+      "test_id": "H_creston_savings_GENUINE",
+      "image_path": "heldout/creston_savings_heldout_genuine.jpg",
+      "url": "https://creston-online.localhost/login",
+      "credential_context": "PRESENT",
+      "expected_brand": "creston_savings",
+      "expected_verdict": "LOW_RISK",
+      "provenance": "synthetic_heldout_resized_blur_jpeg80"
+    },
+    {
+      "test_id": "H_creston_savings_MOCK_NO_BANK_URL",
+      "image_path": "heldout/creston_savings_heldout_mock.jpg",
+      "url": "https://secure-auth-node42.example/session",
+      "credential_context": "PRESENT",
+      "expected_brand": "creston_savings",
+      "expected_verdict": "HIGH_RISK",
+      "provenance": "synthetic_heldout_mock_no_bank_url"
+    },
+    {
+      "test_id": "H_creston_savings_NO_URL",
+      "image_path": "heldout/creston_savings_heldout_mock.jpg",
+      "url": null,
+      "credential_context": "UNKNOWN",
+      "expected_brand": "creston_savings",
+      "expected_verdict": "UNVERIFIED",
+      "provenance": "synthetic_heldout_no_url"
+    },
+    {
+      "test_id": "H_veridian_commerce_GENUINE",
+      "image_path": "heldout/veridian_commerce_heldout_genuine.jpg",
+      "url": "https://veridian-net.localhost/login",
+      "credential_context": "PRESENT",
+      "expected_brand": "veridian_commerce",
+      "expected_verdict": "LOW_RISK",
+      "provenance": "synthetic_heldout_resized_blur_jpeg80"
+    },
+    {
+      "test_id": "H_veridian_commerce_MOCK_NO_BANK_URL",
+      "image_path": "heldout/veridian_commerce_heldout_mock.jpg",
+      "url": "https://secure-auth-node42.example/session",
+      "credential_context": "PRESENT",
+      "expected_brand": "veridian_commerce",
+      "expected_verdict": "HIGH_RISK",
+      "provenance": "synthetic_heldout_mock_no_bank_url"
+    },
+    {
+      "test_id": "H_veridian_commerce_NO_URL",
+      "image_path": "heldout/veridian_commerce_heldout_mock.jpg",
+      "url": null,
+      "credential_context": "UNKNOWN",
+      "expected_brand": "veridian_commerce",
+      "expected_verdict": "UNVERIFIED",
+      "provenance": "synthetic_heldout_no_url"
+    },
+    {
+      "test_id": "H_UNRELATED_1",
+      "image_path": "heldout/unrelated_1.png",
+      "url": "https://notes-1.example/guide",
+      "credential_context": "ABSENT",
+      "expected_brand": null,
+      "expected_verdict": "NO_KNOWN_BANK_MATCH",
+      "provenance": "synthetic_heldout_unrelated"
+    },
+    {
+      "test_id": "H_UNRELATED_2",
+      "image_path": "heldout/unrelated_2.png",
+      "url": "https://notes-2.example/guide",
+      "credential_context": "ABSENT",
+      "expected_brand": null,
+      "expected_verdict": "NO_KNOWN_BANK_MATCH",
+      "provenance": "synthetic_heldout_unrelated"
+    }
+  ]
+}
