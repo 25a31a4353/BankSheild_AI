@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-23T07:58:56.527Z",
+  "environment": {
+    "node_version": "v24.14.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpus": 18,
+    "cpu_model": "Intel(R) Core(TM) Ultra 5 125H",
+    "peak_rss_mb": 63.44,
+    "reference_bundle_bytes": 49246
+  },
+  "note": "Measured execution across synthetic inert live-DOM descriptors extracted from Chromium. Real bank domains/screenshots remain pending authorised references.",
+  "modes": {
+    "FULL_NO_CACHE_NO_EARLY_EXIT": {
+      "execution_mode": "FULL_NO_CACHE_NO_EARLY_EXIT",
+      "workload_size": 14,
+      "repetitions": 60,
+      "total_executions": 840,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 10,
+        "fn": 1
+      },
+      "verdict_accuracy": 0.9286,
+      "brand_identification_accuracy": 1,
+      "precision": 1,
+      "recall": 0.75,
+      "f1_score": 0.8571,
+      "false_positive_rate": 0,
+      "false_negative_rate": 0.25,
+      "unverified_rate": 0.1429,
+      "coverage_confident_rate": 0.8571,
+      "cache_hit_rate": 0,
+      "early_exit_rate": 0,
+      "dynamic_recheck_rate": 0,
+      "dynamic_rechecks_count": 0,
+      "latency_ms": {
+        "cold_median_ms": 0.998,
+        "warm_median_ms": 0.343,
+        "warm_p95_ms": 0.738,
+        "overall_median_ms": 0.347,
+        "overall_p95_ms": 0.779
+      },
+      "stage_latency_ms": {
+        "validate": {
+          "median_ms": 0.028,
+          "p95_ms": 0.063
+        },
+        "cache": {
+          "median_ms": 0.027,
+          "p95_ms": 0.079
+        },
+        "fingerprint_and_match": {
+          "median_ms": 0.23,
+          "p95_ms": 0.593
+        },
+        "domain": {
+          "median_ms": 0.01,
+          "p95_ms": 0.03
+        },
+        "gate": {
+          "median_ms": 0.001,
+          "p95_ms": 0.004
+        },
+        "classify": {
+          "median_ms": 0.016,
+          "p95_ms": 0.055
+        }
+      },
+      "wall_time_ms": 364.57,
+      "cpu_time_ms": 375
+    },
+    "CACHED_LIGHTWEIGHT_STATIC": {
+      "execution_mode": "CACHED_LIGHTWEIGHT_STATIC",
+      "workload_size": 14,
+      "repetitions": 60,
+      "total_executions": 840,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 10,
+        "fn": 1
+      },
+      "verdict_accuracy": 0.9286,
+      "brand_identification_accuracy": 1,
+      "precision": 1,
+      "recall": 0.75,
+      "f1_score": 0.8571,
+      "false_positive_rate": 0,
+      "false_negative_rate": 0.25,
+      "unverified_rate": 0.1429,
+      "coverage_confident_rate": 0.8571,
+      "cache_hit_rate": 0.9988,
+      "early_exit_rate": 0.8571,
+      "dynamic_recheck_rate": 0,
+      "dynamic_rechecks_count": 0,
+      "latency_ms": {
+        "cold_median_ms": 0.199,
+        "warm_median_ms": 0.205,
+        "warm_p95_ms": 0.469,
+        "overall_median_ms": 0.204,
+        "overall_p95_ms": 0.469
+      },
+      "stage_latency_ms": {
+        "validate": {
+          "median_ms": 0.021,
+          "p95_ms": 0.046
+        },
+        "cache": {
+          "median_ms": 0.001,
+          "p95_ms": 0.004
+        },
+        "fingerprint_and_match": {
+          "median_ms": 0.148,
+          "p95_ms": 0.371
+        },
+        "domain": {
+          "median_ms": 0.006,
+          "p95_ms": 0.02
+        },
+        "gate": {
+          "median_ms": 0.001,
+          "p95_ms": 0.003
+        },
+        "classify": {
+          "median_ms": 0.013,
+          "p95_ms": 0.031
+        }
+      },
+      "wall_time_ms": 213.68,
+      "cpu_time_ms": 313
+    },
+    "ADAPTIVE_HYBRID": {
+      "execution_mode": "ADAPTIVE_HYBRID",
+      "workload_size": 14,
+      "repetitions": 60,
+      "total_executions": 840,
+      "confusion_matrix": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0
+      },
+      "verdict_accuracy": 1,
+      "brand_identification_accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1_score": 1,
+      "false_positive_rate": 0,
+      "false_negative_rate": 0,
+      "unverified_rate": 0.0714,
+      "coverage_confident_rate": 0.9286,
+      "cache_hit_rate": 0.9988,
+      "early_exit_rate": 0.8571,
+      "dynamic_recheck_rate": 0.1429,
+      "dynamic_rechecks_count": 120,
+      "latency_ms": {
+        "cold_median_ms": 0.245,
+        "warm_median_ms": 0.285,
+        "warm_p95_ms": 25.459,
+        "overall_median_ms": 0.284,
+        "overall_p95_ms": 25.459
+      },
+      "stage_latency_ms": {
+        "validate": {
+          "median_ms": 0.031,
+          "p95_ms": 0.062
+        },
+        "cache": {
+          "median_ms": 0.002,
+          "p95_ms": 0.006
+        },
+        "fingerprint_and_match": {
+          "median_ms": 0.187,
+          "p95_ms": 0.399
+        },
+        "domain": {
+          "median_ms": 0.008,
+          "p95_ms": 0.03
+        },
+        "gate": {
+          "median_ms": 0.002,
+          "p95_ms": 0.005
+        },
+        "classify": {
+          "median_ms": 0.018,
+          "p95_ms": 0.042
+        },
+        "dynamic_recheck": {
+          "median_ms": 15.288,
+          "p95_ms": 28.027
+        },
+        "rematch": {
+          "median_ms": 0.351,
+          "p95_ms": 0.583
+        }
+      },
+      "wall_time_ms": 2591.43,
+      "cpu_time_ms": 203
+    },
+    "ALWAYS_RECHECK": {
+      "execution_mode": "ALWAYS_RECHECK",
+      "workload_size": 14,
+      "repetitions": 60,
+      "total_executions": 840,
+      "confusion_matrix": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 10,
+        "fn": 0
+      },
+      "verdict_accuracy": 1,
+      "brand_identification_accuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "f1_score": 1,
+      "false_positive_rate": 0,
+      "false_negative_rate": 0,
+      "unverified_rate": 0.0714,
+      "coverage_confident_rate": 0.9286,
+      "cache_hit_rate": 0.9988,
+      "early_exit_rate": 0,
+      "dynamic_recheck_rate": 1,
+      "dynamic_rechecks_count": 840,
+      "latency_ms": {
+        "cold_median_ms": 0.905,
+        "warm_median_ms": 0.686,
+        "warm_p95_ms": 25.313,
+        "overall_median_ms": 0.686,
+        "overall_p95_ms": 25.313
+      },
+      "stage_latency_ms": {
+        "validate": {
+          "median_ms": 0.035,
+          "p95_ms": 0.072
+        },
+        "cache": {
+          "median_ms": 0.003,
+          "p95_ms": 0.008
+        },
+        "fingerprint_and_match": {
+          "median_ms": 0.185,
+          "p95_ms": 0.371
+        },
+        "domain": {
+          "median_ms": 0.009,
+          "p95_ms": 0.032
+        },
+        "gate": {
+          "median_ms": 0.002,
+          "p95_ms": 0.005
+        },
+        "dynamic_recheck": {
+          "median_ms": 0.123,
+          "p95_ms": 24.461
+        },
+        "rematch": {
+          "median_ms": 0.221,
+          "p95_ms": 0.522
+        },
+        "classify": {
+          "median_ms": 0.021,
+          "p95_ms": 0.056
+        }
+      },
+      "wall_time_ms": 5620.81,
+      "cpu_time_ms": 578
+    }
+  },
+  "comparisons": {
+    "dynamic_rechecks_avoided_vs_always_recheck": 720,
+    "wall_time_reduction_vs_always_recheck": 0.539,
+    "cpu_time_reduction_vs_full_no_cache": 0.4587
+  }
+}

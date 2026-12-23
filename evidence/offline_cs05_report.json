@@ -1,0 +1,1047 @@
+{
+  "index_bytes": 21101,
+  "calibration_shortlist_ssim": {
+    "split": "calibration",
+    "bypass_shortlist": false,
+    "use_ssim": true,
+    "sample_count": 3,
+    "confusion_matrix": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0
+    },
+    "verdict_accuracy": 1.0,
+    "brand_identification_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "unverified_rate": 0.0,
+    "median_ms": 196.623,
+    "p95_ms": 257.047,
+    "wall_time_ms": 612.57,
+    "cpu_time_ms": 546.88,
+    "rss_mb": 62.5,
+    "cases": [
+      {
+        "test_id": "CAL_aurelia_trust_MOCK",
+        "provenance": "synthetic_calibration_jpeg75",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9108,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 196.623,
+        "stage_times_ms": {
+          "index_load": 1.577,
+          "preprocess_validate": 30.692,
+          "phash_shortlist": 11.331,
+          "visual_similarity": 149.919,
+          "domain": 2.964,
+          "classify": 0.006
+        },
+        "pass": true
+      },
+      {
+        "test_id": "CAL_creston_savings_MOCK",
+        "provenance": "synthetic_calibration_jpeg75",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9108,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 257.047,
+        "stage_times_ms": {
+          "index_load": 0.892,
+          "preprocess_validate": 10.185,
+          "phash_shortlist": 11.577,
+          "visual_similarity": 234.231,
+          "domain": 0.095,
+          "classify": 0.004
+        },
+        "pass": true
+      },
+      {
+        "test_id": "CAL_veridian_commerce_MOCK",
+        "provenance": "synthetic_calibration_jpeg75",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9107,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 156.27,
+        "stage_times_ms": {
+          "index_load": 0.754,
+          "preprocess_validate": 6.821,
+          "phash_shortlist": 11.549,
+          "visual_similarity": 136.984,
+          "domain": 0.115,
+          "classify": 0.003
+        },
+        "pass": true
+      }
+    ]
+  },
+  "heldout_baseline_full_ssim": {
+    "split": "heldout",
+    "bypass_shortlist": true,
+    "use_ssim": true,
+    "sample_count": 11,
+    "confusion_matrix": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0
+    },
+    "verdict_accuracy": 1.0,
+    "brand_identification_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "unverified_rate": 0.2727,
+    "median_ms": 304.043,
+    "p95_ms": 363.622,
+    "wall_time_ms": 3481.33,
+    "cpu_time_ms": 3328.12,
+    "rss_mb": 63.02,
+    "cases": [
+      {
+        "test_id": "H_aurelia_trust_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9476,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 348.673,
+        "stage_times_ms": {
+          "index_load": 1.488,
+          "preprocess_validate": 13.793,
+          "phash_shortlist": 20.386,
+          "visual_similarity": 312.837,
+          "domain": 0.097,
+          "classify": 0.005
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_aurelia_trust_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9378,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 302.525,
+        "stage_times_ms": {
+          "index_load": 1.081,
+          "preprocess_validate": 11.58,
+          "phash_shortlist": 12.702,
+          "visual_similarity": 277.007,
+          "domain": 0.1,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_aurelia_trust_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9378,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 349.813,
+        "stage_times_ms": {
+          "index_load": 0.756,
+          "preprocess_validate": 8.683,
+          "phash_shortlist": 11.281,
+          "visual_similarity": 329.027,
+          "domain": 0.006,
+          "classify": 0.009
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9485,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 363.622,
+        "stage_times_ms": {
+          "index_load": 1.223,
+          "preprocess_validate": 18.248,
+          "phash_shortlist": 20.232,
+          "visual_similarity": 323.695,
+          "domain": 0.136,
+          "classify": 0.007
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9292,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 326.377,
+        "stage_times_ms": {
+          "index_load": 1.27,
+          "preprocess_validate": 12.128,
+          "phash_shortlist": 13.015,
+          "visual_similarity": 299.777,
+          "domain": 0.112,
+          "classify": 0.004
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9292,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 281.053,
+        "stage_times_ms": {
+          "index_load": 1.882,
+          "preprocess_validate": 11.209,
+          "phash_shortlist": 10.625,
+          "visual_similarity": 257.268,
+          "domain": 0.004,
+          "classify": 0.005
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9556,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 306.777,
+        "stage_times_ms": {
+          "index_load": 0.778,
+          "preprocess_validate": 13.32,
+          "phash_shortlist": 14.868,
+          "visual_similarity": 277.628,
+          "domain": 0.127,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9295,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 294.524,
+        "stage_times_ms": {
+          "index_load": 1.032,
+          "preprocess_validate": 11.084,
+          "phash_shortlist": 10.941,
+          "visual_similarity": 271.257,
+          "domain": 0.143,
+          "classify": 0.005
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9295,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 290.188,
+        "stage_times_ms": {
+          "index_load": 0.922,
+          "preprocess_validate": 8.92,
+          "phash_shortlist": 13.712,
+          "visual_similarity": 266.572,
+          "domain": 0.003,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_UNRELATED_1",
+        "provenance": "synthetic_heldout_unrelated",
+        "expected_brand": null,
+        "expected_verdict": "NO_KNOWN_BANK_MATCH",
+        "detected_brand": null,
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.6046,
+        "domain_status": "UNKNOWN",
+        "credential_context": "ABSENT",
+        "actual_verdict": "NO_KNOWN_BANK_MATCH",
+        "reasons": [
+          "NO_RECOGNISED_BANK_VISUAL_MATCH"
+        ],
+        "elapsed_ms": 297.217,
+        "stage_times_ms": {
+          "index_load": 0.801,
+          "preprocess_validate": 9.243,
+          "phash_shortlist": 13.171,
+          "visual_similarity": 273.866,
+          "domain": 0.084,
+          "classify": 0.002
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_UNRELATED_2",
+        "provenance": "synthetic_heldout_unrelated",
+        "expected_brand": null,
+        "expected_verdict": "NO_KNOWN_BANK_MATCH",
+        "detected_brand": null,
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.6046,
+        "domain_status": "UNKNOWN",
+        "credential_context": "ABSENT",
+        "actual_verdict": "NO_KNOWN_BANK_MATCH",
+        "reasons": [
+          "NO_RECOGNISED_BANK_VISUAL_MATCH"
+        ],
+        "elapsed_ms": 304.043,
+        "stage_times_ms": {
+          "index_load": 0.807,
+          "preprocess_validate": 9.419,
+          "phash_shortlist": 13.32,
+          "visual_similarity": 280.364,
+          "domain": 0.079,
+          "classify": 0.003
+        },
+        "pass": true
+      }
+    ]
+  },
+  "heldout_shortlist_phash_ssim": {
+    "split": "heldout",
+    "bypass_shortlist": false,
+    "use_ssim": true,
+    "sample_count": 11,
+    "confusion_matrix": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0
+    },
+    "verdict_accuracy": 1.0,
+    "brand_identification_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "unverified_rate": 0.2727,
+    "median_ms": 222.186,
+    "p95_ms": 268.978,
+    "wall_time_ms": 2396.24,
+    "cpu_time_ms": 2171.88,
+    "rss_mb": 63.03,
+    "cases": [
+      {
+        "test_id": "H_aurelia_trust_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9476,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 209.874,
+        "stage_times_ms": {
+          "index_load": 0.751,
+          "preprocess_validate": 12.424,
+          "phash_shortlist": 16.164,
+          "visual_similarity": 180.396,
+          "domain": 0.081,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_aurelia_trust_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9378,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 168.669,
+        "stage_times_ms": {
+          "index_load": 1.233,
+          "preprocess_validate": 13.081,
+          "phash_shortlist": 10.585,
+          "visual_similarity": 143.605,
+          "domain": 0.105,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_aurelia_trust_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9378,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 164.322,
+        "stage_times_ms": {
+          "index_load": 0.975,
+          "preprocess_validate": 8.685,
+          "phash_shortlist": 10.41,
+          "visual_similarity": 144.195,
+          "domain": 0.005,
+          "classify": 0.005
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9485,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 238.792,
+        "stage_times_ms": {
+          "index_load": 1.383,
+          "preprocess_validate": 15.525,
+          "phash_shortlist": 18.818,
+          "visual_similarity": 202.93,
+          "domain": 0.084,
+          "classify": 0.002
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9292,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 211.512,
+        "stage_times_ms": {
+          "index_load": 1.28,
+          "preprocess_validate": 8.675,
+          "phash_shortlist": 11.625,
+          "visual_similarity": 189.78,
+          "domain": 0.095,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9292,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 268.978,
+        "stage_times_ms": {
+          "index_load": 0.98,
+          "preprocess_validate": 10.361,
+          "phash_shortlist": 11.853,
+          "visual_similarity": 245.718,
+          "domain": 0.007,
+          "classify": 0.005
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9556,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 244.395,
+        "stage_times_ms": {
+          "index_load": 1.714,
+          "preprocess_validate": 21.153,
+          "phash_shortlist": 15.353,
+          "visual_similarity": 206.013,
+          "domain": 0.084,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9295,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 231.695,
+        "stage_times_ms": {
+          "index_load": 1.803,
+          "preprocess_validate": 13.264,
+          "phash_shortlist": 12.852,
+          "visual_similarity": 203.62,
+          "domain": 0.089,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.9295,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 185.991,
+        "stage_times_ms": {
+          "index_load": 0.833,
+          "preprocess_validate": 11.91,
+          "phash_shortlist": 11.47,
+          "visual_similarity": 161.722,
+          "domain": 0.004,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_UNRELATED_1",
+        "provenance": "synthetic_heldout_unrelated",
+        "expected_brand": null,
+        "expected_verdict": "NO_KNOWN_BANK_MATCH",
+        "detected_brand": null,
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.6046,
+        "domain_status": "UNKNOWN",
+        "credential_context": "ABSENT",
+        "actual_verdict": "NO_KNOWN_BANK_MATCH",
+        "reasons": [
+          "NO_RECOGNISED_BANK_VISUAL_MATCH"
+        ],
+        "elapsed_ms": 236.897,
+        "stage_times_ms": {
+          "index_load": 0.946,
+          "preprocess_validate": 10.723,
+          "phash_shortlist": 14.61,
+          "visual_similarity": 210.463,
+          "domain": 0.108,
+          "classify": 0.001
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_UNRELATED_2",
+        "provenance": "synthetic_heldout_unrelated",
+        "expected_brand": null,
+        "expected_verdict": "NO_KNOWN_BANK_MATCH",
+        "detected_brand": null,
+        "similarity_method": "offline_phash_ssim_visual",
+        "visual_similarity": 0.6046,
+        "domain_status": "UNKNOWN",
+        "credential_context": "ABSENT",
+        "actual_verdict": "NO_KNOWN_BANK_MATCH",
+        "reasons": [
+          "NO_RECOGNISED_BANK_VISUAL_MATCH"
+        ],
+        "elapsed_ms": 222.186,
+        "stage_times_ms": {
+          "index_load": 1.132,
+          "preprocess_validate": 7.269,
+          "phash_shortlist": 12.508,
+          "visual_similarity": 201.154,
+          "domain": 0.078,
+          "classify": 0.001
+        },
+        "pass": true
+      }
+    ]
+  },
+  "heldout_shortlist_no_ssim": {
+    "split": "heldout",
+    "bypass_shortlist": false,
+    "use_ssim": false,
+    "sample_count": 11,
+    "confusion_matrix": {
+      "tp": 3,
+      "fp": 0,
+      "tn": 8,
+      "fn": 0
+    },
+    "verdict_accuracy": 0.8182,
+    "brand_identification_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "unverified_rate": 0.4545,
+    "median_ms": 24.465,
+    "p95_ms": 34.01,
+    "wall_time_ms": 292.93,
+    "cpu_time_ms": 265.62,
+    "rss_mb": 63.55,
+    "cases": [
+      {
+        "test_id": "H_aurelia_trust_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.9852,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 28.253,
+        "stage_times_ms": {
+          "index_load": 0.916,
+          "preprocess_validate": 11.79,
+          "phash_shortlist": 15.164,
+          "visual_similarity": 0.263,
+          "domain": 0.07,
+          "classify": 0.002
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_aurelia_trust_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.9666,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 22.758,
+        "stage_times_ms": {
+          "index_load": 0.922,
+          "preprocess_validate": 8.872,
+          "phash_shortlist": 12.627,
+          "visual_similarity": 0.222,
+          "domain": 0.072,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_aurelia_trust_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "aurelia_trust",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "aurelia_trust",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.9666,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 24.228,
+        "stage_times_ms": {
+          "index_load": 0.906,
+          "preprocess_validate": 11.151,
+          "phash_shortlist": 11.843,
+          "visual_similarity": 0.271,
+          "domain": 0.003,
+          "classify": 0.002
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.9865,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 25.779,
+        "stage_times_ms": {
+          "index_load": 0.928,
+          "preprocess_validate": 9.715,
+          "phash_shortlist": 14.757,
+          "visual_similarity": 0.263,
+          "domain": 0.072,
+          "classify": 0.002
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.9548,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 34.01,
+        "stage_times_ms": {
+          "index_load": 0.947,
+          "preprocess_validate": 16.537,
+          "phash_shortlist": 16.022,
+          "visual_similarity": 0.269,
+          "domain": 0.082,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_creston_savings_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "creston_savings",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "creston_savings",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.9548,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 24.023,
+        "stage_times_ms": {
+          "index_load": 1.479,
+          "preprocess_validate": 11.106,
+          "phash_shortlist": 11.097,
+          "visual_similarity": 0.274,
+          "domain": 0.003,
+          "classify": 0.002
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_GENUINE",
+        "provenance": "synthetic_heldout_resized_blur_jpeg80",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "LOW_RISK",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.9973,
+        "domain_status": "MATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "LOW_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "EXACT_APPROVED_HOST_MATCH"
+        ],
+        "elapsed_ms": 28.869,
+        "stage_times_ms": {
+          "index_load": 0.724,
+          "preprocess_validate": 12.594,
+          "phash_shortlist": 14.682,
+          "visual_similarity": 0.665,
+          "domain": 0.143,
+          "classify": 0.004
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_MOCK_NO_BANK_URL",
+        "provenance": "synthetic_heldout_mock_no_bank_url",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "HIGH_RISK",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.956,
+        "domain_status": "MISMATCH",
+        "credential_context": "PRESENT",
+        "actual_verdict": "HIGH_RISK",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "HOST_NOT_VERIFIED",
+          "CREDENTIAL_CONTEXT_PRESENT"
+        ],
+        "elapsed_ms": 22.547,
+        "stage_times_ms": {
+          "index_load": 0.978,
+          "preprocess_validate": 9.389,
+          "phash_shortlist": 11.774,
+          "visual_similarity": 0.273,
+          "domain": 0.081,
+          "classify": 0.003
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_veridian_commerce_NO_URL",
+        "provenance": "synthetic_heldout_no_url",
+        "expected_brand": "veridian_commerce",
+        "expected_verdict": "UNVERIFIED",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.956,
+        "domain_status": "UNKNOWN",
+        "credential_context": "UNKNOWN",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "VISUAL_BRAND_MATCH",
+          "URL_ABSENT"
+        ],
+        "elapsed_ms": 24.465,
+        "stage_times_ms": {
+          "index_load": 0.777,
+          "preprocess_validate": 11.882,
+          "phash_shortlist": 11.099,
+          "visual_similarity": 0.644,
+          "domain": 0.005,
+          "classify": 0.004
+        },
+        "pass": true
+      },
+      {
+        "test_id": "H_UNRELATED_1",
+        "provenance": "synthetic_heldout_unrelated",
+        "expected_brand": null,
+        "expected_verdict": "NO_KNOWN_BANK_MATCH",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.6472,
+        "domain_status": "MISMATCH",
+        "credential_context": "ABSENT",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "AMBIGUOUS_VISUAL_MATCH",
+          "HOST_NOT_VERIFIED"
+        ],
+        "elapsed_ms": 24.436,
+        "stage_times_ms": {
+          "index_load": 1.213,
+          "preprocess_validate": 10.253,
+          "phash_shortlist": 12.308,
+          "visual_similarity": 0.479,
+          "domain": 0.12,
+          "classify": 0.006
+        },
+        "pass": false
+      },
+      {
+        "test_id": "H_UNRELATED_2",
+        "provenance": "synthetic_heldout_unrelated",
+        "expected_brand": null,
+        "expected_verdict": "NO_KNOWN_BANK_MATCH",
+        "detected_brand": "veridian_commerce",
+        "similarity_method": "offline_phash_visual",
+        "visual_similarity": 0.6472,
+        "domain_status": "MISMATCH",
+        "credential_context": "ABSENT",
+        "actual_verdict": "UNVERIFIED",
+        "reasons": [
+          "AMBIGUOUS_VISUAL_MATCH",
+          "HOST_NOT_VERIFIED"
+        ],
+        "elapsed_ms": 24.773,
+        "stage_times_ms": {
+          "index_load": 0.758,
+          "preprocess_validate": 10.007,
+          "phash_shortlist": 13.43,
+          "visual_similarity": 0.439,
+          "domain": 0.085,
+          "classify": 0.003
+        },
+        "pass": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "browser_binary": "msedge.exe",
+  "tests_passed": 7,
+  "evidence": [
+    {
+      "test": "T08_NOT_SCANNED_ABOUT_BLANK",
+      "verdict": "NOT_SCANNED"
+    },
+    {
+      "test": "T01_T02_GENUINE_AURELIA",
+      "verdict": "LOW_RISK",
+      "brand_id": "aurelia_trust",
+      "similarity": 0.8568,
+      "elapsed_ms": 19
+    },
+    {
+      "test": "T03_MOCK_IMPERSONATION_NO_BANK_URL",
+      "verdict": "HIGH_RISK",
+      "brand_id": "aurelia_trust",
+      "domain_status": "MISMATCH",
+      "similarity": 0.8303,
+      "warning_opened": true,
+      "elapsed_ms": 5.9
+    },
+    {
+      "test": "T05_BENIGN_NEWS_MENTION",
+      "verdict": "UNVERIFIED",
+      "brand_id": "aurelia_trust"
+    },
+    {
+      "test": "T06_DELAYED_SPA_MUTATION_RECHECK",
+      "verdict": "HIGH_RISK",
+      "brand_id": "creston_savings",
+      "dynamic_status": "NOT_NEEDED",
+      "elapsed_ms": 1.7
+    },
+    {
+      "test": "T09_SENTINEL_PRIVACY_VERIFICATION",
+      "verdict": "HIGH_RISK",
+      "sentinels_present_in_state": false
+    },
+    {
+      "test": "T07_NAVIGATION_STATE_REPLACEMENT",
+      "verdict": "NO_KNOWN_BANK_MATCH"
+    }
+  ]
+}
