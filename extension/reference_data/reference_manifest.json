@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "feature_schema_version": "1.0.0",
   "index_version": "live-hybrid-1.1.0",
-  "generated_at": "2026-12-23T08:27:43.747Z",
+  "generated_at": "2026-12-23T08:46:31.778Z",
   "namespace": "synthetic_test",
-  "bundle_checksum": "e13bb44b8be66c39a983a12489d72fa1b899ac8b10a1d22bb9dfb596f211b515",
+  "bundle_checksum": "affda4ea10ec9865a579c38e41184a1036e560cbe2377b2de276a5346d1838bd",
   "brand_vocabulary": {
     "aurelia_trust": [
       "aurelia trust",
@@ -23,6 +23,11 @@
       "veridian bank",
       "veridian portal",
       "veridian"
+    ],
+    "sahyog_bharat_sim": [
+      "sahyog bharat digital bank",
+      "sahyog bharat",
+      "sahyogbank"
     ],
     "sbi": [
       "state bank of india",
@@ -79,7 +84,17 @@
       ],
       "official_evidence": "Verified public pre-entry SBI login pages observed 2026-12-23.",
       "verified_at": "2026-12-23"
+    },
+    "sahyog_bharat_sim": {
+      "approved_hosts": [
+        "portal.sahyogbank-sim.test"
+      ],
+      "allowed_subdomain_roots": [
+        "sahyogbank-sim.test"
+      ],
+      "official_evidence": "Canonical testbed domain declared inside user-provided research simulation (not streamlit.app).",
+      "verified_at": "2026-12-23"
     }
   },
-  "descriptor_count": 12
+  "descriptor_count": 13
 }

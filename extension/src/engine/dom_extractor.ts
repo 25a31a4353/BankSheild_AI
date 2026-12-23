@@ -19,6 +19,7 @@ export const DEFAULT_BRAND_VOCABULARY: Record<string, string[]> = {
   aurelia_trust: ["aurelia trust", "aurelia bank", "aurelia online", "aurelia"],
   creston_savings: ["creston savings", "creston bank", "creston netbanking", "creston"],
   veridian_commerce: ["veridian commerce", "veridian bank", "veridian portal", "veridian"],
+  sahyog_bharat_sim: ["sahyog bharat digital bank", "sahyog bharat", "sahyogbank"],
   sbi: ["state bank of india", "onlinesbi", "yono sbi", "sbi online", "sbi"],
 };
 
@@ -179,11 +180,13 @@ export function extractDomFeatureDescriptor(params: {
   const familyCategories = new Array<number>(4).fill(0);
 
   const matchedTokenCounts: Record<string, number> = {};
-  const titleTokenIds = matchVocabularyTokens((doc.title || "").slice(0, 160), vocabulary);
+  const titleTokenSet = new Set<string>(
+    matchVocabularyTokens((doc.title || "").slice(0, 160), vocabulary)
+  );
   const headingTokenSet = new Set<string>();
   const logoTokenSet = new Set<string>();
 
-  for (const tid of titleTokenIds) {
+  for (const tid of titleTokenSet) {
     matchedTokenCounts[tid] = (matchedTokenCounts[tid] ?? 0) + 1;
   }
 
@@ -208,29 +211,131 @@ export function extractDomFeatureDescriptor(params: {
   let shadowRootsSkipped = 0;
 
   const root = doc.body ?? doc.documentElement;
-  const allNodes = root ? Array.from(root.querySelectorAll("*")) : [];
-  const totalCandidateCount = allNodes.length;
 
-  for (const el of allNodes) {
+  interface SampledItem {
+    el: Element;
+    win: Window;
+    offsetX: number;
+    offsetY: number;
+  }
+
+  const sampledQueue: SampledItem[] = [];
+  const PRIORITY_TAGS = new Set([
+    "header", "nav", "main", "form", "input", "button", "select", "textarea",
+    "h1", "h2", "h3", "img", "svg", "a", "label", "footer",
+  ]);
+
+  function collectFromDocument(
+    targetDoc: Document,
+    targetWin: Window,
+    offsetX: number,
+    offsetY: number,
+    depth: number,
+    budget: number
+  ): void {
+    if (sampledQueue.length >= MAX_SAMPLED_ELEMENTS || budget <= 0 || depth > 3) return;
+    const targetRoot = targetDoc.body ?? targetDoc.documentElement;
+    if (!targetRoot) return;
+
+    if (depth > 0 && targetDoc.title) {
+      for (const tid of matchVocabularyTokens(targetDoc.title.slice(0, 160), vocabulary)) {
+        if (!titleTokenSet.has(tid)) {
+          titleTokenSet.add(tid);
+          matchedTokenCounts[tid] = (matchedTokenCounts[tid] ?? 0) + 1;
+        }
+      }
+    }
+
+    const nodes = Array.from(targetRoot.querySelectorAll("*"));
+    const childFrames: Array<{ doc: Document; win: Window; ox: number; oy: number; area: number }> = [];
+    const priorityNodes: Element[] = [];
+    const containerNodes: Element[] = [];
+
+    for (const el of nodes) {
+      const tag = el.tagName.toLowerCase();
+      if (tag === "script" || tag === "style" || tag === "noscript" || tag === "meta" || tag === "link") {
+        continue;
+      }
+      if (tag === "iframe" || tag === "frame") {
+        let childDoc: Document | null = null;
+        let childWin: Window | null = null;
+        try {
+          childDoc = (el as HTMLIFrameElement).contentDocument;
+          childWin = (el as HTMLIFrameElement).contentWindow;
+        } catch {
+          childDoc = null;
+        }
+        if (childDoc && childWin && (childDoc.body || childDoc.documentElement)) {
+          const frameRect = el.getBoundingClientRect();
+          childFrames.push({
+            doc: childDoc,
+            win: childWin,
+            ox: offsetX + frameRect.left,
+            oy: offsetY + frameRect.top,
+            area: Math.max(0, frameRect.width) * Math.max(0, frameRect.height),
+          });
+        } else {
+          skippedFrames += 1;
+        }
+        continue;
+      }
+      if (PRIORITY_TAGS.has(tag)) priorityNodes.push(el);
+      else containerNodes.push(el);
+    }
+
+    // If a large visible same-origin iframe holds the embedded page (e.g. Streamlit/portal),
+    // traverse the largest child frame first so outer shell divs do not starve it.
+    childFrames.sort((a, b) => b.area - a.area);
+    const hasDominantChildFrame = childFrames.some((cf) => cf.area >= viewportArea * 0.2);
+    const localCap = hasDominantChildFrame ? Math.min(80, Math.floor(budget * 0.2)) : budget;
+
+    let addedHere = 0;
+    for (const el of priorityNodes) {
+      if (sampledQueue.length >= MAX_SAMPLED_ELEMENTS || addedHere >= localCap) break;
+      sampledQueue.push({ el, win: targetWin, offsetX, offsetY });
+      addedHere += 1;
+    }
+    for (const el of containerNodes) {
+      if (sampledQueue.length >= MAX_SAMPLED_ELEMENTS || addedHere >= localCap) break;
+      sampledQueue.push({ el, win: targetWin, offsetX, offsetY });
+      addedHere += 1;
+    }
+
+    for (const cf of childFrames) {
+      const remaining = Math.min(budget - addedHere, MAX_SAMPLED_ELEMENTS - sampledQueue.length);
+      if (remaining <= 0) break;
+      const before = sampledQueue.length;
+      collectFromDocument(cf.doc, cf.win, cf.ox, cf.oy, depth + 1, remaining);
+      addedHere += sampledQueue.length - before;
+    }
+  }
+
+  if (root) {
+    collectFromDocument(doc, win, 0, 0, 0, MAX_SAMPLED_ELEMENTS);
+  }
+  const totalCandidateCount = sampledQueue.length;
+
+  for (const item of sampledQueue) {
     if (sampledElements >= MAX_SAMPLED_ELEMENTS) {
       break;
     }
+    const el = item.el;
+    const elWin = item.win;
     const tag = el.tagName.toLowerCase();
-    if (tag === "script" || tag === "style" || tag === "noscript" || tag === "meta" || tag === "link") {
-      continue;
-    }
-    if (tag === "iframe" || tag === "frame") {
-      skippedFrames += 1;
-      continue;
-    }
     if ((el as HTMLElement).shadowRoot) {
       shadowRootsSkipped += 1;
     }
 
     sampledElements += 1;
 
-    const style = win.getComputedStyle(el);
-    const rect = el.getBoundingClientRect();
+    const style = elWin.getComputedStyle(el);
+    const rawRect = el.getBoundingClientRect();
+    const rect = {
+      left: rawRect.left + item.offsetX,
+      top: rawRect.top + item.offsetY,
+      width: rawRect.width,
+      height: rawRect.height,
+    } as DOMRect;
     if (!isElementVisible(el, style, rect)) {
       continue;
     }
@@ -428,7 +533,7 @@ export function extractDomFeatureDescriptor(params: {
     },
     brand_indicators: {
       matched_token_ids: matchedTokenCounts,
-      title_token_ids: titleTokenIds,
+      title_token_ids: Array.from(titleTokenSet).slice(0, 16),
       heading_token_ids: Array.from(headingTokenSet).slice(0, 16),
       logo_cue_token_ids: Array.from(logoTokenSet).slice(0, 16),
     },

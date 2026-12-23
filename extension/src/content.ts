@@ -7,8 +7,10 @@
 import { extractDomFeatureDescriptor } from "./engine/dom_extractor";
 import { PROTOCOL_SCHEMA_VERSION, type FeatureDescriptor } from "./engine/schemas";
 
-const MUTATION_DEBOUNCE_MS = 350;
-const MAX_AUTO_MUTATION_TRIGGERS = 2;
+const MUTATION_DEBOUNCE_MS = 500;
+const MAX_AUTO_MUTATION_TRIGGERS = 8;
+let iframeLoadTriggers = 0;
+const MAX_IFRAME_LOAD_TRIGGERS = 4;
 
 const globalGuard = globalThis as unknown as { __bankshieldContentLoaded?: boolean };
 const alreadyLoaded = Boolean(globalGuard.__bankshieldContentLoaded);
@@ -96,58 +98,104 @@ function setupMutationObserver(): void {
     return;
   }
 
-  const observer = new MutationObserver((mutations) => {
-    // Detect SPA client-side URL changes as a fresh navigation.
+  const observedDocs = new WeakSet<Document>();
+
+  const scheduleDebouncedScan = (fromIframeLoad = false) => {
     if (location.href !== lastObservedHref) {
       lastObservedHref = location.href;
       mutationTriggerCount = 0;
+      iframeLoadTriggers = 0;
     }
-
-    if (mutationTriggerCount >= MAX_AUTO_MUTATION_TRIGGERS) {
-      return;
+    if (fromIframeLoad) {
+      if (iframeLoadTriggers >= MAX_IFRAME_LOAD_TRIGGERS) return;
+      iframeLoadTriggers += 1;
+    } else {
+      if (mutationTriggerCount >= MAX_AUTO_MUTATION_TRIGGERS) return;
+      mutationTriggerCount += 1;
     }
-
-    // Only react to meaningful structural additions (forms, headings, inputs, sections), never input values.
-    let meaningful = false;
-    for (const m of mutations) {
-      if (m.type === "childList" && m.addedNodes.length > 0) {
-        for (const node of Array.from(m.addedNodes)) {
-          if (node.nodeType === Node.ELEMENT_NODE) {
-            const el = node as Element;
-            const tag = el.tagName.toLowerCase();
-            if (
-              tag === "form" ||
-              tag === "input" ||
-              tag === "button" ||
-              tag === "header" ||
-              tag === "main" ||
-              tag === "section" ||
-              tag === "div"
-            ) {
-              meaningful = true;
-              break;
-            }
-          }
-        }
-      }
-      if (meaningful) break;
-    }
-
-    if (!meaningful) return;
-
     if (debounceTimer !== undefined) {
       clearTimeout(debounceTimer);
     }
     debounceTimer = setTimeout(() => {
-      mutationTriggerCount += 1;
-      sendDescriptorToWorker("MUTATED_SETTLED");
+      syncVocabularyAndScan("MUTATED_SETTLED");
     }, MUTATION_DEBOUNCE_MS);
-  });
+  };
 
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-  });
+  const attachToDocument = (targetDoc: Document, depth = 0) => {
+    if (depth > 3 || observedDocs.has(targetDoc) || !targetDoc.body) {
+      return;
+    }
+    observedDocs.add(targetDoc);
+
+    const hookIframes = () => {
+      for (const frame of Array.from(targetDoc.querySelectorAll("iframe"))) {
+        try {
+          if (frame.contentDocument) {
+            attachToDocument(frame.contentDocument, depth + 1);
+          }
+        } catch {
+          // Cross-origin frame: intentionally skipped.
+        }
+        if (!(frame as unknown as { __bsHooked?: boolean }).__bsHooked) {
+          (frame as unknown as { __bsHooked?: boolean }).__bsHooked = true;
+          frame.addEventListener("load", () => {
+            try {
+              if (frame.contentDocument) {
+                attachToDocument(frame.contentDocument, depth + 1);
+              }
+            } catch {
+              // Cross-origin frame.
+            }
+            scheduleDebouncedScan(true);
+          });
+        }
+      }
+    };
+
+    hookIframes();
+
+    const observer = new MutationObserver((mutations) => {
+      let meaningful = false;
+      let foundIframe = false;
+      for (const m of mutations) {
+        if (m.type === "childList" && m.addedNodes.length > 0) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const el = node as Element;
+              const tag = el.tagName.toLowerCase();
+              if (tag === "iframe" || Boolean(el.querySelector?.("iframe"))) {
+                foundIframe = true;
+                meaningful = true;
+              } else if (
+                tag === "form" ||
+                tag === "input" ||
+                tag === "button" ||
+                tag === "header" ||
+                tag === "main" ||
+                tag === "section" ||
+                Boolean(el.querySelector?.("form, input, button"))
+              ) {
+                meaningful = true;
+              }
+            }
+          }
+        }
+      }
+      if (foundIframe) {
+        hookIframes();
+      }
+      if (meaningful) {
+        scheduleDebouncedScan(false);
+      }
+    });
+
+    observer.observe(targetDoc.body, {
+      childList: true,
+      subtree: true,
+    });
+  };
+
+  attachToDocument(document, 0);
 }
 
 if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {

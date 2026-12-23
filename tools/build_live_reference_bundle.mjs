@@ -146,9 +146,10 @@ const REFERENCE_SPECS = [
 ];
 
 const PUBLIC_BANK_SPECS = [
-  { reference_id: "sbi_corp_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop" },
-  { reference_id: "sbi_corp_mobile_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 412, height: 820, theme: "light", viewport_bucket: "mobile" },
-  { reference_id: "sbi_yono_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://yonoretail.sbi.bank.in/registration/welcome", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop" },
+  { reference_id: "sbi_corp_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop", waitMs: 3000 },
+  { reference_id: "sbi_corp_mobile_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 412, height: 820, theme: "light", viewport_bucket: "mobile", waitMs: 3000 },
+  { reference_id: "sbi_yono_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://yonoretail.sbi.bank.in/registration/welcome", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop", waitMs: 3000 },
+  { reference_id: "sahyog_bharat_sim_desktop_ref", brand_id: "sahyog_bharat_sim", display_name: "Sahyog Bharat Digital Bank (Simulation Testbed)", alias_token_ids: ["sahyog_bharat_sim"], namespace: "synthetic_test", url: "https://a-fake-banking-url-for-phishing-detection-khzsipd64tdsx7ujutqk.streamlit.app/", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop", waitForSrcdocPw: true },
 ];
 
 try {
@@ -203,7 +204,18 @@ try {
         mobile: spec.viewport_bucket === "mobile",
       });
       await cdp.send("Page.navigate", { url: spec.url });
-      await new Promise((r) => setTimeout(r, 3000));
+      if (spec.waitForSrcdocPw) {
+        for (let i = 0; i < 12; i++) {
+          await new Promise((r) => setTimeout(r, 2000));
+          const readyRes = await cdp.send("Runtime.evaluate", {
+            expression: `(() => { try { const f1 = document.querySelector('iframe[src*="/~/+/"]'); const f2 = f1?.contentDocument?.querySelector('iframe[srcdoc]'); return f2?.contentDocument?.querySelectorAll('input[type="password"]').length || 0; } catch { return 0; } })()`,
+            returnByValue: true,
+          });
+          if ((readyRes?.result?.value || 0) > 0) break;
+        }
+      } else {
+        await new Promise((r) => setTimeout(r, spec.waitMs ?? 3000));
+      }
       await cdp.send("Runtime.evaluate", { expression: extractorScript });
       const evalRes = await cdp.send("Runtime.evaluate", {
         expression: `JSON.stringify(window.__bankshieldExtract("${spec.reference_id}", "ref_doc"))`,
@@ -216,7 +228,7 @@ try {
         brand_id: spec.brand_id,
         display_name: spec.display_name,
         alias_token_ids: spec.alias_token_ids,
-        namespace: "official_verified",
+        namespace: spec.namespace ?? "official_verified",
         viewport_bucket: spec.viewport_bucket,
         theme: spec.theme,
         language: "en",
@@ -267,6 +279,12 @@ try {
         ],
         allowed_subdomain_roots: ["sbi.bank.in", "onlinesbi.sbi"],
         official_evidence: "Verified public pre-entry SBI login pages observed 2026-12-23.",
+        verified_at: "2026-12-23",
+      },
+      sahyog_bharat_sim: {
+        approved_hosts: ["portal.sahyogbank-sim.test"],
+        allowed_subdomain_roots: ["sahyogbank-sim.test"],
+        official_evidence: "Canonical testbed domain declared inside user-provided research simulation (not streamlit.app).",
         verified_at: "2026-12-23",
       },
     },
