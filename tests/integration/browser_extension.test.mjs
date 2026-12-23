@@ -201,6 +201,27 @@ async function runIntegrationSuite() {
       elapsed_ms: t03.hit.result.elapsed_ms,
     });
 
+    // 3b. Inert SBI mock on unrelated host without bank name -> HIGH_RISK for sbi
+    await pageCdp.send("Page.navigate", {
+      url: `http://portal-x92.localhost:${port}/mock/sbi-demo`,
+    });
+    const t03b = await waitForTabState(
+      swCdp,
+      (s) =>
+        s.canonicalHost === "portal-x92.localhost" &&
+        s.result.brand_id === "sbi" &&
+        s.result.verdict === "HIGH_RISK"
+    );
+    assert.equal(t03b.hit.result.brand_id, "sbi");
+    assert.equal(t03b.hit.result.domain_status, "MISMATCH");
+    evidence.push({
+      test: "T03B_MOCK_SBI_NO_BANK_URL",
+      verdict: t03b.hit.result.verdict,
+      brand_id: t03b.hit.result.brand_id,
+      similarity: t03b.hit.result.visual_similarity,
+      elapsed_ms: t03b.hit.result.elapsed_ms,
+    });
+
     // 4. T05: Benign news mention (no login form) -> NOT HIGH_RISK
     await pageCdp.send("Page.navigate", {
       url: `http://news-portal.localhost:${port}/news`,

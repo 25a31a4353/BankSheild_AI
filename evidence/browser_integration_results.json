@@ -1,7 +1,7 @@
 {
   "ok": true,
   "browser_binary": "msedge.exe",
-  "tests_passed": 7,
+  "tests_passed": 8,
   "evidence": [
     {
       "test": "T08_NOT_SCANNED_ABOUT_BLANK",
@@ -12,7 +12,7 @@
       "verdict": "LOW_RISK",
       "brand_id": "aurelia_trust",
       "similarity": 0.8568,
-      "elapsed_ms": 19
+      "elapsed_ms": 19.5
     },
     {
       "test": "T03_MOCK_IMPERSONATION_NO_BANK_URL",
@@ -21,7 +21,14 @@
       "domain_status": "MISMATCH",
       "similarity": 0.8303,
       "warning_opened": true,
-      "elapsed_ms": 5.9
+      "elapsed_ms": 6.3
+    },
+    {
+      "test": "T03B_MOCK_SBI_NO_BANK_URL",
+      "verdict": "HIGH_RISK",
+      "brand_id": "sbi",
+      "similarity": 0.7459,
+      "elapsed_ms": 1.6
     },
     {
       "test": "T05_BENIGN_NEWS_MENTION",
@@ -33,7 +40,7 @@
       "verdict": "HIGH_RISK",
       "brand_id": "creston_savings",
       "dynamic_status": "NOT_NEEDED",
-      "elapsed_ms": 1.7
+      "elapsed_ms": 1.5
     },
     {
       "test": "T09_SENTINEL_PRIVACY_VERIFICATION",

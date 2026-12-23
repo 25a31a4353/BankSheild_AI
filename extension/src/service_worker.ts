@@ -336,6 +336,32 @@ async function handleAnalyzeMessage(
   };
 }
 
+function isLocalDemoUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    if (u.protocol !== "http:") return false;
+    const h = u.hostname.toLowerCase();
+    return h === "localhost" || h === "127.0.0.1" || h.endsWith(".localhost");
+  } catch {
+    return false;
+  }
+}
+
+async function injectAndScanTab(tabId: number, rawUrl: string | undefined): Promise<void> {
+  if (!rawUrl || !isHttpOrHttpsUrl(rawUrl)) return;
+  const permitted = await checkHostPermission(rawUrl);
+  if (!permitted) return;
+
+  // Try pinging an already-loaded content script first; if absent, inject content.js.
+  chrome.tabs.sendMessage(tabId, { type: "BANKSHIELD_FORCE_SCAN" }, () => {
+    if (chrome.runtime.lastError && chrome.scripting?.executeScript) {
+      void chrome.scripting
+        .executeScript({ target: { tabId }, files: ["dist/content.js"] })
+        .catch(() => {});
+    }
+  });
+}
+
 // Register MV3 listeners at top level so worker wakes cleanly from suspension.
 if (typeof chrome !== "undefined" && chrome.runtime) {
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -345,6 +371,36 @@ if (typeof chrome !== "undefined" && chrome.runtime) {
     }
 
     const msg = message as Record<string, unknown>;
+    if (msg["type"] === "BANKSHIELD_GET_VOCABULARY") {
+      ensureReferenceBundleLoaded()
+        .then((bundle) =>
+          sendResponse({
+            ok: Boolean(bundle),
+            brand_vocabulary: bundle?.manifest.brand_vocabulary,
+          })
+        )
+        .catch(() => sendResponse({ ok: false }));
+      return true;
+    }
+
+    if (msg["type"] === "BANKSHIELD_SCAN_TAB_NOW") {
+      if (sender.id !== chrome.runtime.id || sender.tab) {
+        sendResponse({ ok: false, error: "UNAUTHORIZED_CALLER" });
+        return false;
+      }
+      const targetTabId = typeof msg["tabId"] === "number" ? msg["tabId"] : -1;
+      if (targetTabId < 0) {
+        sendResponse({ ok: false });
+        return false;
+      }
+      chrome.tabs
+        .get(targetTabId)
+        .then((tab) => injectAndScanTab(targetTabId, tab.url))
+        .then(() => sendResponse({ ok: true }))
+        .catch(() => sendResponse({ ok: false }));
+      return true;
+    }
+
     if (msg["type"] === "BANKSHIELD_ANALYZE_DESCRIPTOR") {
       handleAnalyzeMessage(msg, sender)
         .then((res) => sendResponse(res))
@@ -404,11 +460,7 @@ if (typeof chrome !== "undefined" && chrome.runtime) {
       } else if (changeInfo.status === "complete" && isHttpOrHttpsUrl(tab.url)) {
         // If user opted into optional non-localhost origins, inject content script once on load complete.
         const url = tab.url!;
-        const isLocalDemo =
-          url.startsWith("http://localhost/") ||
-          url.startsWith("http://127.0.0.1/") ||
-          /^http:\/\/[^/]+\.localhost(?::\d+)?\//.test(url);
-        if (!isLocalDemo && chrome.scripting?.executeScript) {
+        if (!isLocalDemoUrl(url) && chrome.scripting?.executeScript) {
           const permitted = await checkHostPermission(url);
           if (permitted) {
             await chrome.scripting
@@ -418,6 +470,17 @@ if (typeof chrome !== "undefined" && chrome.runtime) {
         }
       }
     })();
+  });
+
+  chrome.permissions?.onAdded.addListener(() => {
+    // Immediately scan open HTTP(S) tabs that now have host permission after consent grant.
+    chrome.tabs.query({}, (tabs) => {
+      for (const tab of tabs) {
+        if (tab.id !== undefined && tab.url && isHttpOrHttpsUrl(tab.url)) {
+          void injectAndScanTab(tab.id, tab.url);
+        }
+      }
+    });
   });
 
   chrome.tabs?.onActivated.addListener((activeInfo) => {

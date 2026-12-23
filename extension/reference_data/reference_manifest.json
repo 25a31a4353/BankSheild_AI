@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "feature_schema_version": "1.0.0",
-  "index_version": "live-synthetic-1.0.0",
-  "generated_at": "2026-12-23T07:54:08.216Z",
+  "index_version": "live-hybrid-1.1.0",
+  "generated_at": "2026-12-23T08:27:43.747Z",
   "namespace": "synthetic_test",
-  "bundle_checksum": "68bd6408696c1aede8d8b3ae3482e468bafac3db1dc061196043844e3b5060f5",
+  "bundle_checksum": "e13bb44b8be66c39a983a12489d72fa1b899ac8b10a1d22bb9dfb596f211b515",
   "brand_vocabulary": {
     "aurelia_trust": [
       "aurelia trust",
@@ -23,6 +23,13 @@
       "veridian bank",
       "veridian portal",
       "veridian"
+    ],
+    "sbi": [
+      "state bank of india",
+      "onlinesbi",
+      "yono sbi",
+      "sbi online",
+      "sbi"
     ]
   },
   "domain_policies": {
@@ -58,7 +65,21 @@
       ],
       "official_evidence": "Synthetic test-namespace policy (not a real bank).",
       "verified_at": "2026-12-23"
+    },
+    "sbi": {
+      "approved_hosts": [
+        "corp.sbi.bank.in",
+        "yonoretail.sbi.bank.in",
+        "retail.onlinesbi.sbi",
+        "onlinesbi.sbi"
+      ],
+      "allowed_subdomain_roots": [
+        "sbi.bank.in",
+        "onlinesbi.sbi"
+      ],
+      "official_evidence": "Verified public pre-entry SBI login pages observed 2026-12-23.",
+      "verified_at": "2026-12-23"
     }
   },
-  "descriptor_count": 9
+  "descriptor_count": 12
 }

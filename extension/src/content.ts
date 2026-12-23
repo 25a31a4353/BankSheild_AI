@@ -65,11 +65,30 @@ function sendDescriptorToWorker(
   );
 }
 
+function syncVocabularyAndScan(freshness: "INITIAL" | "MUTATED_SETTLED"): void {
+  if (typeof chrome === "undefined" || !chrome.runtime?.sendMessage) {
+    return;
+  }
+  if (currentVocabulary) {
+    sendDescriptorToWorker(freshness);
+    return;
+  }
+  chrome.runtime.sendMessage(
+    { type: "BANKSHIELD_GET_VOCABULARY" },
+    (resp?: { ok?: boolean; brand_vocabulary?: Record<string, string[]> }) => {
+      if (!chrome.runtime.lastError && resp?.ok && resp.brand_vocabulary) {
+        currentVocabulary = resp.brand_vocabulary;
+      }
+      sendDescriptorToWorker(freshness);
+    }
+  );
+}
+
 function scheduleInitialScan(): void {
   // Small settle delay lets initial CSS/fonts layout stabilise without polling.
   setTimeout(() => {
-    sendDescriptorToWorker("INITIAL");
-  }, 80);
+    syncVocabularyAndScan("INITIAL");
+  }, 120);
 }
 
 function setupMutationObserver(): void {
@@ -134,6 +153,11 @@ function setupMutationObserver(): void {
 if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (!message || typeof message !== "object") {
+      return false;
+    }
+    if (message.type === "BANKSHIELD_FORCE_SCAN") {
+      syncVocabularyAndScan("INITIAL");
+      sendResponse({ ok: true });
       return false;
     }
     if (message.type === "BANKSHIELD_RECHECK_REQUEST") {

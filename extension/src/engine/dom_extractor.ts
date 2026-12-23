@@ -14,11 +14,12 @@ import {
   type ViewportBucket,
 } from "./schemas";
 
-// Bounded public brand vocabulary (synthetic test brands by default; official brands require authorised data).
+// Bounded public brand vocabulary (synthetic test brands + verified public bank tokens).
 export const DEFAULT_BRAND_VOCABULARY: Record<string, string[]> = {
   aurelia_trust: ["aurelia trust", "aurelia bank", "aurelia online", "aurelia"],
   creston_savings: ["creston savings", "creston bank", "creston netbanking", "creston"],
   veridian_commerce: ["veridian commerce", "veridian bank", "veridian portal", "veridian"],
+  sbi: ["state bank of india", "onlinesbi", "yono sbi", "sbi online", "sbi"],
 };
 
 const LOGIN_BUTTON_CUES = [

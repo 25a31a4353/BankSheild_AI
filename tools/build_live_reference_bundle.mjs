@@ -145,6 +145,12 @@ const REFERENCE_SPECS = [
   { reference_id: "veridian_commerce_dark_ref", brand_id: "veridian_commerce", display_name: "Veridian Commerce Bank (Synthetic Test)", alias_token_ids: ["veridian_commerce"], host: "veridian-net.localhost", route: "/veridian/dark", width: 1280, height: 720, theme: "dark", viewport_bucket: "desktop" },
 ];
 
+const PUBLIC_BANK_SPECS = [
+  { reference_id: "sbi_corp_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop" },
+  { reference_id: "sbi_corp_mobile_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 412, height: 820, theme: "light", viewport_bucket: "mobile" },
+  { reference_id: "sbi_yono_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://yonoretail.sbi.bank.in/registration/welcome", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop" },
+];
+
 try {
   const wsUrl = await waitForCdp();
   const cdp = new CdpClient(wsUrl);
@@ -188,11 +194,47 @@ try {
     });
   }
 
+  for (const spec of PUBLIC_BANK_SPECS) {
+    try {
+      await cdp.send("Emulation.setDeviceMetricsOverride", {
+        width: spec.width,
+        height: spec.height,
+        deviceScaleFactor: 1,
+        mobile: spec.viewport_bucket === "mobile",
+      });
+      await cdp.send("Page.navigate", { url: spec.url });
+      await new Promise((r) => setTimeout(r, 3000));
+      await cdp.send("Runtime.evaluate", { expression: extractorScript });
+      const evalRes = await cdp.send("Runtime.evaluate", {
+        expression: `JSON.stringify(window.__bankshieldExtract("${spec.reference_id}", "ref_doc"))`,
+        returnByValue: true,
+      });
+      const descriptor = JSON.parse(evalRes.result.value);
+      const layoutHash = engineMod.computeSyntheticLayoutPHash(descriptor);
+      records.push({
+        reference_id: spec.reference_id,
+        brand_id: spec.brand_id,
+        display_name: spec.display_name,
+        alias_token_ids: spec.alias_token_ids,
+        namespace: "official_verified",
+        viewport_bucket: spec.viewport_bucket,
+        theme: spec.theme,
+        language: "en",
+        source_provenance: `chrome_public_pre_entry:${spec.url}`,
+        verified_at: "2026-12-23",
+        layout_hash: layoutHash,
+        live_descriptor: descriptor,
+      });
+    } catch (err) {
+      console.warn(`Skipped public bank ref ${spec.reference_id}:`, err?.message ?? err);
+    }
+  }
+
   const bundleChecksum = engineMod.computeBundleChecksum(records);
   const manifest = {
     schema_version: engineMod.PROTOCOL_SCHEMA_VERSION,
     feature_schema_version: engineMod.FEATURE_SCHEMA_VERSION,
-    index_version: "live-synthetic-1.0.0",
+    index_version: "live-hybrid-1.1.0",
     generated_at: new Date().toISOString(),
     namespace: "synthetic_test",
     bundle_checksum: bundleChecksum,
@@ -214,6 +256,17 @@ try {
         approved_hosts: ["veridian-net.localhost", "login.veridian-commerce.test"],
         allowed_subdomain_roots: ["veridian-commerce.test"],
         official_evidence: "Synthetic test-namespace policy (not a real bank).",
+        verified_at: "2026-12-23",
+      },
+      sbi: {
+        approved_hosts: [
+          "corp.sbi.bank.in",
+          "yonoretail.sbi.bank.in",
+          "retail.onlinesbi.sbi",
+          "onlinesbi.sbi",
+        ],
+        allowed_subdomain_roots: ["sbi.bank.in", "onlinesbi.sbi"],
+        official_evidence: "Verified public pre-entry SBI login pages observed 2026-12-23.",
         verified_at: "2026-12-23",
       },
     },

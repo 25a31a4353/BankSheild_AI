@@ -52,6 +52,18 @@ export function shortlistReferences(
       ? withinRadius.slice(0, config.shortlist_size)
       : ranked.slice(0, config.shortlist_size);
 
+  // Also ensure the best pHash variant for any explicitly token-matched bank is included
+  // so layout-shifted impersonations are not dropped before Stage 3 comparison.
+  const selectedIds = new Set(selected.map((s) => s.record.reference_id));
+  const tokenBrands = Object.keys(candidate.brand_indicators.matched_token_ids);
+  for (const tb of tokenBrands) {
+    const bestForTokenBrand = ranked.find((item) => item.record.brand_id === tb);
+    if (bestForTokenBrand && !selectedIds.has(bestForTokenBrand.record.reference_id)) {
+      selected.push(bestForTokenBrand);
+      selectedIds.add(bestForTokenBrand.record.reference_id);
+    }
+  }
+
   const bestDist = ranked[0]?.phash_distance ?? 64;
   const weakShortlist = withinRadius.length === 0 || bestDist > 18;
 

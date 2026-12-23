@@ -28,32 +28,9 @@ async function refreshConsentUi(): Promise<void> {
   btn.className = granted ? "secondary" : "";
 }
 
-async function initPopup(): Promise<void> {
-  await refreshConsentUi();
-
-  const btn = document.getElementById("toggle-broad-consent");
-  if (btn) {
-    btn.addEventListener("click", async () => {
-      const granted = await chrome.permissions.contains({ origins: BROAD_ORIGINS });
-      if (granted) {
-        await chrome.permissions.remove({ origins: BROAD_ORIGINS });
-      } else {
-        await chrome.permissions.request({ origins: BROAD_ORIGINS });
-      }
-      await refreshConsentUi();
-    });
-  }
-
-  const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-  const activeTab = tabs[0];
-  if (!activeTab?.id) {
-    setText("verdict-pill", "NOT_SCANNED");
-    setText("explanation", "No active tab available.");
-    return;
-  }
-
+function loadActiveTabState(tabId: number): void {
   chrome.runtime.sendMessage(
-    { type: "BANKSHIELD_GET_TAB_STATE", tabId: activeTab.id },
+    { type: "BANKSHIELD_GET_TAB_STATE", tabId },
     (resp?: { ok?: boolean; state?: TabScanState | null }) => {
       if (chrome.runtime.lastError || !resp?.ok || !resp.state) {
         setText("verdict-pill", "NOT_SCANNED");
@@ -76,8 +53,55 @@ async function initPopup(): Promise<void> {
       setText("domain-val", r.domain_status);
       setText("stages-val", r.stages_run.join(" → ") || "None");
       setText("elapsed-val", r.elapsed_ms !== null ? `${r.elapsed_ms} ms` : "N/A");
+
+      const warnBtn = document.getElementById("open-warning-btn") as HTMLButtonElement | null;
+      if (warnBtn) {
+        if (r.verdict === "HIGH_RISK") {
+          warnBtn.style.display = "block";
+          warnBtn.onclick = () => {
+            const url = chrome.runtime.getURL(
+              `warning/warning.html?tabId=${encodeURIComponent(String(tabId))}&doc=${encodeURIComponent(s.documentToken)}`
+            );
+            void chrome.windows.create({ url, type: "popup", width: 540, height: 430, focused: true });
+          };
+        } else {
+          warnBtn.style.display = "none";
+        }
+      }
     }
   );
+}
+
+async function initPopup(): Promise<void> {
+  await refreshConsentUi();
+
+  const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+  const activeTab = tabs[0];
+
+  const btn = document.getElementById("toggle-broad-consent");
+  if (btn) {
+    btn.addEventListener("click", async () => {
+      const granted = await chrome.permissions.contains({ origins: BROAD_ORIGINS });
+      if (granted) {
+        await chrome.permissions.remove({ origins: BROAD_ORIGINS });
+      } else {
+        const ok = await chrome.permissions.request({ origins: BROAD_ORIGINS });
+        if (ok && activeTab?.id !== undefined) {
+          chrome.runtime.sendMessage({ type: "BANKSHIELD_SCAN_TAB_NOW", tabId: activeTab.id });
+          setTimeout(() => loadActiveTabState(activeTab.id!), 450);
+        }
+      }
+      await refreshConsentUi();
+    });
+  }
+
+  if (!activeTab?.id) {
+    setText("verdict-pill", "NOT_SCANNED");
+    setText("explanation", "No active tab available.");
+    return;
+  }
+
+  loadActiveTabState(activeTab.id);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
