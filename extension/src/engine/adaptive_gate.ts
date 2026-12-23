@@ -61,11 +61,17 @@ export function evaluateEvidenceGate(params: {
   }
 
   const strongVisual = match.top_score >= config.strong_brand_similarity;
+  const verifiedThemeVariant =
+    domain.status === "MATCH" &&
+    match.top_score >= 0.55 &&
+    match.margin >= 0.12 &&
+    (match.best_match?.components.brand_token_similarity ?? 0) >= 0.5 &&
+    credentialContext === "PRESENT";
   const clearMargin =
     match.second_brand_id === null || match.margin >= config.min_brand_margin;
 
-  // 3. Strong unambiguous visual match.
-  if (strongVisual && clearMargin) {
+  // 3. Strong unambiguous visual match (or verified-host theme variant with matching brand tokens).
+  if ((strongVisual && clearMargin) || (verifiedThemeVariant && clearMargin)) {
     if (domain.status === "MATCH") {
       return config.enable_early_exit
         ? { action: "EARLY_EXIT", reason_code: "SUFFICIENT_VERIFIED_EVIDENCE" }

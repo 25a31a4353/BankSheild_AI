@@ -149,6 +149,8 @@ const PUBLIC_BANK_SPECS = [
   { reference_id: "sbi_corp_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop", waitMs: 3000 },
   { reference_id: "sbi_corp_mobile_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://corp.sbi.bank.in/corptp/login.htm", width: 412, height: 820, theme: "light", viewport_bucket: "mobile", waitMs: 3000 },
   { reference_id: "sbi_yono_desktop_ref", brand_id: "sbi", display_name: "State Bank of India (SBI)", alias_token_ids: ["sbi"], url: "https://yonoretail.sbi.bank.in/registration/welcome", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop", waitMs: 3000 },
+  { reference_id: "icici_retail_desktop_ref", brand_id: "icici", display_name: "ICICI Bank", alias_token_ids: ["icici"], url: "https://retailnetbanking.icici.bank.in/login-page", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop", waitMs: 4500 },
+  { reference_id: "icici_retail_mobile_ref", brand_id: "icici", display_name: "ICICI Bank", alias_token_ids: ["icici"], url: "https://retailnetbanking.icici.bank.in/login-page", width: 412, height: 820, theme: "light", viewport_bucket: "mobile", waitMs: 4500 },
   { reference_id: "sahyog_bharat_sim_desktop_ref", brand_id: "sahyog_bharat_sim", display_name: "Sahyog Bharat Digital Bank (Simulation Testbed)", alias_token_ids: ["sahyog_bharat_sim"], namespace: "synthetic_test", url: "https://a-fake-banking-url-for-phishing-detection-khzsipd64tdsx7ujutqk.streamlit.app/", width: 1280, height: 720, theme: "light", viewport_bucket: "desktop", waitForSrcdocPw: true },
 ];
 
@@ -274,11 +276,23 @@ try {
         approved_hosts: [
           "corp.sbi.bank.in",
           "yonoretail.sbi.bank.in",
+          "yonobusiness.sbi.bank.in",
           "retail.onlinesbi.sbi",
           "onlinesbi.sbi",
         ],
         allowed_subdomain_roots: ["sbi.bank.in", "onlinesbi.sbi"],
         official_evidence: "Verified public pre-entry SBI login pages observed 2026-12-23.",
+        verified_at: "2026-12-23",
+      },
+      icici: {
+        approved_hosts: [
+          "retailnetbanking.icici.bank.in",
+          "infinity.icicibank.com",
+          "www.icicibank.com",
+          "icicibank.com",
+        ],
+        allowed_subdomain_roots: ["icici.bank.in", "icicibank.com"],
+        official_evidence: "Verified public pre-entry ICICI Bank login page observed 2026-12-23.",
         verified_at: "2026-12-23",
       },
       sahyog_bharat_sim: {

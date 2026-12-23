@@ -105,7 +105,7 @@ export function matchBrandFromDescriptors(
     evaluationPool = shortlist;
   }
 
-  const variantMatches: CandidateMatch[] = evaluationPool.map((entry) => {
+  const variantMatches: Array<CandidateMatch & { namespace: string }> = evaluationPool.map((entry) => {
     const cmp = compareDescriptors(
       candidate,
       entry.record.live_descriptor,
@@ -115,6 +115,7 @@ export function matchBrandFromDescriptors(
       reference_id: entry.record.reference_id,
       brand_id: entry.record.brand_id,
       display_name: entry.record.display_name,
+      namespace: entry.record.namespace,
       phash_distance: entry.phash_distance,
       phash_similarity: cmp.components.phash_similarity,
       visual_similarity: cmp.visual_similarity,
@@ -123,7 +124,7 @@ export function matchBrandFromDescriptors(
   });
 
   // Bank-level aggregation: pick the best variant match per bank_id.
-  const bestByBrand = new Map<string, CandidateMatch>();
+  const bestByBrand = new Map<string, CandidateMatch & { namespace: string }>();
   for (const m of variantMatches) {
     const existing = bestByBrand.get(m.brand_id);
     if (!existing || m.visual_similarity > existing.visual_similarity) {
@@ -136,7 +137,13 @@ export function matchBrandFromDescriptors(
   );
 
   const top1 = brandRanking[0] ?? null;
-  const top2 = brandRanking[1] ?? null;
+  // Do not let synthetic_test simulation variants artificially shrink top-2 margin of official_verified banks.
+  const top2 =
+    brandRanking.find(
+      (b, idx) =>
+        idx > 0 &&
+        !(top1?.namespace === "official_verified" && b.namespace === "synthetic_test")
+    ) ?? null;
 
   const topScore = top1 ? top1.visual_similarity : 0;
   const secondScore = top2 ? top2.visual_similarity : 0;

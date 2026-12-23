@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "feature_schema_version": "1.0.0",
   "index_version": "live-hybrid-1.1.0",
-  "generated_at": "2026-12-23T08:46:31.778Z",
+  "generated_at": "2026-12-23T08:53:21.081Z",
   "namespace": "synthetic_test",
-  "bundle_checksum": "affda4ea10ec9865a579c38e41184a1036e560cbe2377b2de276a5346d1838bd",
+  "bundle_checksum": "1c97dca2b6bacef81bc034c70c8060f6c983464184585bfee8c39bc009459aed",
   "brand_vocabulary": {
     "aurelia_trust": [
       "aurelia trust",
@@ -33,8 +33,15 @@
       "state bank of india",
       "onlinesbi",
       "yono sbi",
+      "yono business",
       "sbi online",
       "sbi"
+    ],
+    "icici": [
+      "icici bank",
+      "icici",
+      "net banking",
+      "retailnetbanking"
     ]
   },
   "domain_policies": {
@@ -75,6 +82,7 @@
       "approved_hosts": [
         "corp.sbi.bank.in",
         "yonoretail.sbi.bank.in",
+        "yonobusiness.sbi.bank.in",
         "retail.onlinesbi.sbi",
         "onlinesbi.sbi"
       ],
@@ -83,6 +91,20 @@
         "onlinesbi.sbi"
       ],
       "official_evidence": "Verified public pre-entry SBI login pages observed 2026-12-23.",
+      "verified_at": "2026-12-23"
+    },
+    "icici": {
+      "approved_hosts": [
+        "retailnetbanking.icici.bank.in",
+        "infinity.icicibank.com",
+        "www.icicibank.com",
+        "icicibank.com"
+      ],
+      "allowed_subdomain_roots": [
+        "icici.bank.in",
+        "icicibank.com"
+      ],
+      "official_evidence": "Verified public pre-entry ICICI Bank login page observed 2026-12-23.",
       "verified_at": "2026-12-23"
     },
     "sahyog_bharat_sim": {
@@ -96,5 +118,5 @@
       "verified_at": "2026-12-23"
     }
   },
-  "descriptor_count": 13
+  "descriptor_count": 15
 }

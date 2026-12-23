@@ -20,7 +20,8 @@ export const DEFAULT_BRAND_VOCABULARY: Record<string, string[]> = {
   creston_savings: ["creston savings", "creston bank", "creston netbanking", "creston"],
   veridian_commerce: ["veridian commerce", "veridian bank", "veridian portal", "veridian"],
   sahyog_bharat_sim: ["sahyog bharat digital bank", "sahyog bharat", "sahyogbank"],
-  sbi: ["state bank of india", "onlinesbi", "yono sbi", "sbi online", "sbi"],
+  sbi: ["state bank of india", "onlinesbi", "yono sbi", "yono business", "sbi online", "sbi"],
+  icici: ["icici bank", "icici", "net banking", "retailnetbanking"],
 };
 
 const LOGIN_BUTTON_CUES = [
@@ -513,12 +514,26 @@ export function extractDomFeatureDescriptor(params: {
   if (!fontSizeBins.some((v) => v > 0)) missingFeatures.push("typography");
   if (contextState === "UNKNOWN") missingFeatures.push("login_context");
 
-  const rawCoverage =
+  // Measure visible DOM readability without penalising SPAs for hidden drawers/SVG icon paths.
+  let rawCoverage: number;
+  const simpleRatio =
     totalCandidateCount > 0
       ? Math.min(1, visibleElements / Math.min(totalCandidateCount, MAX_SAMPLED_ELEMENTS))
       : 0;
-  const framePenalty = skippedFrames > 0 ? Math.max(0.4, 1 - skippedFrames * 0.2) : 1;
-  const coverageRatio = Number(Math.max(0, Math.min(1, rawCoverage * framePenalty)).toFixed(4));
+  if (visibleElements < 3) {
+    rawCoverage = 0;
+  } else if (visibleElements < 12) {
+    rawCoverage = Math.max(0.25 + (visibleElements / 12) * 0.35, visibleElements >= 5 ? simpleRatio : 0);
+  } else {
+    const visibleDensity = Math.min(1, visibleElements / 40);
+    const ratioFloor = Math.min(1, simpleRatio * 1.4);
+    rawCoverage = Math.max(0.6 * visibleDensity + 0.4 * ratioFloor, visibleElements >= 20 ? 0.65 : 0.55);
+  }
+  const framePenalty = skippedFrames > 0 ? Math.max(0.45, 1 - skippedFrames * 0.15) : 1;
+  const shadowPenalty = shadowRootsSkipped > 3 ? Math.max(0.5, 1 - shadowRootsSkipped * 0.05) : 1;
+  const coverageRatio = Number(
+    Math.max(0, Math.min(1, rawCoverage * framePenalty * shadowPenalty)).toFixed(4)
+  );
 
   return {
     schema_version: PROTOCOL_SCHEMA_VERSION,
