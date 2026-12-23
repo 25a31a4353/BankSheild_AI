@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BankShield AI</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0;
+      padding: 14px;
+      width: 340px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 8px 0;
+    }
+    .verdict {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: #334155;
+    }
+    .verdict.HIGH_RISK { background: #dc2626; color: #fff; }
+    .verdict.LOW_RISK { background: #15803d; color: #fff; }
+    .verdict.UNVERIFIED { background: #d97706; color: #fff; }
+    .verdict.NOT_SCANNED { background: #475569; color: #fff; }
+    .verdict.ERROR { background: #991b1b; color: #fff; }
+    p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin: 0 0 10px 0;
+    }
+    .details {
+      background: #1e293b;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .details div { margin-bottom: 4px; }
+    .consent {
+      border-top: 1px solid #334155;
+      padding-top: 10px;
+      font-size: 12px;
+    }
+    button {
+      margin-top: 6px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 5px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #475569;
+    }
+  </style>
+</head>
+<body>
+  <h1>BankShield AI</h1>
+  <div id="verdict-pill" class="verdict">CHECKING</div>
+  <p id="explanation">Inspecting active tab status...</p>
+  <div class="details">
+    <div>Host: <strong id="host-val">—</strong></div>
+    <div>Brand: <strong id="brand-val">—</strong></div>
+    <div>Domain: <strong id="domain-val">—</strong></div>
+    <div>Stages: <strong id="stages-val">—</strong></div>
+    <div>Elapsed: <strong id="elapsed-val">—</strong></div>
+  </div>
+  <div class="consent">
+    <div id="consent-status">Local test origins permitted by default.</div>
+    <button id="toggle-broad-consent" type="button">Enable Optional All-HTTP(S) Consent</button>
+  </div>
+  <script type="module" src="../dist/popup.js"></script>
+</body>
+</html>

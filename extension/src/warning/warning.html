@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BankShield AI Security Warning</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #1c1010;
+      color: #f8fafc;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #2b1414;
+      border: 2px solid #ef4444;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 10px 0;
+      color: #fecaca;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 12px 0;
+      color: #fee2e2;
+    }
+    .meta {
+      background: #190c0c;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .row {
+      margin-bottom: 6px;
+    }
+    .label {
+      color: #fca5a5;
+      font-weight: 600;
+    }
+    .advice {
+      background: #3b1919;
+      border-left: 4px solid #f87171;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #close-tab-btn {
+      background: #dc2626;
+      color: #fff;
+    }
+    #dismiss-btn {
+      background: #475569;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="alert">
+    <span class="badge" id="verdict-badge">HIGH_RISK</span>
+    <h1>Potential Banking Impersonation Detected</h1>
+    <p id="warning-explanation">Loading detection details...</p>
+
+    <div class="meta">
+      <div class="row"><span class="label">Current Host: </span><span id="meta-host">—</span></div>
+      <div class="row"><span class="label">Resembled Brand: </span><span id="meta-brand">—</span></div>
+      <div class="row"><span class="label">Visual Similarity: </span><span id="meta-sim">—</span></div>
+      <div class="row"><span class="label">Domain Status: </span><span id="meta-domain">—</span></div>
+      <div class="row"><span class="label">Credential UI: </span><span id="meta-cred">—</span></div>
+      <div class="row"><span class="label">Reasons: </span><span id="meta-reasons">—</span></div>
+    </div>
+
+    <div class="advice">
+      Do not enter banking credentials, passwords, or OTPs on this page. Close this tab and open your bank using a known trusted bookmark or official source.
+    </div>
+
+    <div class="actions">
+      <button id="close-tab-btn" type="button">Close Flagged Tab</button>
+      <button id="dismiss-btn" type="button">Dismiss Warning</button>
+    </div>
+  </main>
+  <script type="module" src="../dist/warning.js"></script>
+</body>
+</html>
