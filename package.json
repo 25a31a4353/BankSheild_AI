@@ -1,0 +1,21 @@
+{
+  "name": "bankshield-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BankShield AI (CS05) - Adaptive Hybrid Visual Impersonation Detection MV3 Browser Extension and Offline CS05 Evaluation Toolkit",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node tools/build_extension.mjs",
+    "test:ts": "node tools/run_ts_tests.mjs",
+    "test:py": "python -m pytest -q",
+    "test": "npm run typecheck && npm run build && npm run test:ts && npm run test:py",
+    "benchmark": "node tools/benchmark.mjs",
+    "demo:server": "node tools/demo_server.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.313",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

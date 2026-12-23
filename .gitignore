@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node / Build
+node_modules/
+extension/dist/
+*.tsbuildinfo
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Privacy / Security: never commit raw browsing data, private screenshots, secrets, or unapproved weights
+*.key
+*.pem
+.env
+*.sqlite
+*.db
+evidence/raw_private_*
+reference_data/private_*
+offline/private_*
